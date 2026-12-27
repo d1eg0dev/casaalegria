@@ -424,3 +424,9 @@ html[lang=es] .via-t .lang.es,html[lang=en] .via-t .lang.en{display:inline!impor
    colapsa el de arriba y queda un solo respiro. */
 section + .wrap > .g-big{margin-top:0}
 .wrap + section{padding-top:clamp(44px,5vw,78px)}
+
+/* El filete que cierra la intro traía su propio margen inferior, que se
+   sumaba al padding de la sección. Y si después viene una foto, la sección
+   no necesita todo su respiro de abajo. */
+.sep:last-child{margin-bottom:0}
+section:has(+ .wrap > .g-big){padding-bottom:clamp(30px,3.4vw,52px)}
