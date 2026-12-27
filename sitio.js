@@ -208,7 +208,7 @@
 (function () {
   'use strict';
   var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var objetivos = document.querySelectorAll('section > .wrap, section > .wrap-n, .g-big, .duo-img, .mapa-wrap, .car');
+  var objetivos = document.querySelectorAll('section > .wrap, section > .wrap-n, .g-big, .duo-img, .mapbox, .car');
   if (quieto || !('IntersectionObserver' in window)) {
     objetivos.forEach(function (e) { e.classList.add('ver'); });
     return;

@@ -386,23 +386,44 @@ CAREYES = ("""
       <div class="eyebrow"><span class="lang es">Cómo llegar</span><span class="lang en">Getting here</span></div>
       <h2><span class="lang es">Entre Puerto Vallarta y Manzanillo</span><span class="lang en">Between Puerto Vallarta and Manzanillo</span></h2>
     </div>
-    <div class="mapa-wrap">
-<svg class="mapa" viewBox="0 0 780 480" role="img" aria-label="Mapa de México: Careyes está en la costa del Pacífico, entre Puerto Vallarta y Manzanillo">
-  <path class="m-linea" d="M 53.1 26.0 L 59.8 43.1 L 64.3 65.1 L 80.0 77.4 L 100.1 114.0 L 115.8 136.1 L 111.3 153.2 L 133.7 165.4 L 149.4 185.0 L 162.8 204.5 L 165.0 224.1 L 185.2 246.1 L 198.6 258.3 L 216.5 260.8 L 225.5 251.0 L 212.0 229.0 L 198.6 214.3 L 178.5 194.8 L 167.3 172.7 L 151.6 148.3 L 142.6 123.8 L 131.4 101.8 L 113.5 79.8 L 106.8 57.8 L 109.1 45.6 L 144.9 62.7 L 162.8 87.1 L 189.6 123.8 L 200.8 148.3 L 223.2 172.7 L 234.4 197.2 L 256.8 209.4 L 279.2 221.7 L 301.6 246.1 L 312.8 270.6 L 317.2 295.0 L 310.5 317.0 L 319.5 331.7 L 326.2 348.8 L 339.6 356.2 L 357.5 368.4 L 379.9 380.6 L 413.5 392.9 L 435.9 405.1 L 458.3 417.3 L 480.7 424.7 L 514.2 436.9 L 547.8 429.5 L 570.2 424.7 L 592.6 436.9 L 610.5 454.0 L 626.2 427.1 L 637.4 400.2 L 648.6 385.5 L 679.9 385.5 L 684.4 368.4 L 697.8 368.4 L 709.0 375.7 L 715.7 343.9 L 726.9 319.5 L 718.0 299.9 L 693.3 292.6 L 659.8 304.8 L 648.6 331.7 L 626.2 361.1 L 603.8 368.4 L 570.2 375.7 L 547.8 363.5 L 525.4 351.3 L 503.0 331.7 L 491.9 307.3 L 485.1 282.8 L 487.4 258.3 L 485.1 233.9 L 491.9 197.2 L 498.6 185.0 L 458.3 175.2 L 435.9 136.1 L 402.3 92.0 L 368.7 111.6 L 335.2 94.5 L 290.4 43.1 L 252.3 55.3 L 189.6 55.3 L 104.6 26.0 Z"/>
-  <g class="m-ap"><circle class="m-pt2" cx="318.8" cy="316.6" r="2.6"/>
-    <line class="m-gui" x1="314.8" y1="316.6" x2="288.8" y2="300.6"/>
-    <text class="m-t" x="284.8" y="298.6" text-anchor="end">Puerto Vallarta</text>
-    <text class="m-t m-sub" x="284.8" y="310.6" text-anchor="end">PVR · 2½–3 h</text></g>
-  <g class="m-ap"><circle class="m-pt2" cx="338.7" cy="353.5" r="2.6"/>
-    <line class="m-gui" x1="341.7" y1="356.5" x2="364.7" y2="383.5"/>
-    <text class="m-t" x="368.7" y="387.5">Manzanillo</text>
-    <text class="m-t m-sub" x="368.7" y="399.5">ZLO · 1½ h</text></g>
-  <g class="m-ca"><circle class="m-pulso" cx="323.3" cy="345.7" r="5"/>
-    <circle class="m-pt" cx="323.3" cy="345.7" r="4.5"/>
-    <line class="m-gui m-gui-ca" x1="318.3" y1="345.7" x2="277.3" y2="345.7"/>
-    <text class="m-t m-t-ca" x="271.3" y="350.7" text-anchor="end">Careyes</text></g>
-</svg>
-    </div>
+    <figure class="mapbox">
+  <svg viewBox="0 0 840 540" role="img" aria-label="Mapa de México: Careyes en la costa del Pacífico, entre Puerto Vallarta y Manzanillo">
+    <g aria-hidden="true">
+      <path class="coast" d="M37 13 L95 14 L96 8 L191 47 L264 47 L308 34 L324 78 L362 96 L400 106 L452 102 L488 154 L539 201 L530 301 L542 337 L574 387 L596 412 L618 416 L657 409 L685 402 L714 382 L717 368 L728 342 L740 328 L773 319 L806 319 L813 331 L807 347 L798 358 L782 375 L775 406 L756 424 L706 441 L708 474 L688 495 L672 511 L637 484 L632 470 L598 471 L558 482 L550 480 L503 468 L480 452 L435 430 L419 421 L364 391 L329 353 L340 346 L339 321 L310 273 L272 238 L243 207 L234 182 L195 142 L169 118 L127 48 L96 36 Z"/>
+      <path class="coast" d="M34 12 L96 8 L100 62 L127 113 L160 158 L184 204 L211 247 L226 279 L220 284 L162 237 L126 178 L88 144 L71 82 L65 70 Z"/>
+      <g class="islands"><ellipse cx="811" cy="352" rx="3.2" ry="8"/><circle cx="147" cy="400" r="2.6"/><circle cx="153" cy="384" r="1.6"/><circle cx="99" cy="407" r="1.6"/></g>
+    </g>
+    <g class="mlines" aria-hidden="true">
+      <line class="m-line" x1="340.6" y1="346.1" x2="345.8" y2="379.5"/>
+      <line class="m-line" x1="363.6" y1="388.5" x2="345.8" y2="379.5"/>
+    </g>
+    <g aria-hidden="true">
+      <line class="m-guia" x1="340.6" y1="346.1" x2="338.0" y2="316.0"/>
+      <line class="m-guia" x1="363.6" y1="388.5" x2="392.0" y2="420.0"/>
+    </g>
+    <g aria-hidden="true">
+      <circle class="m-dot" cx="340.6" cy="346.1" r="4.5"/>
+      <circle class="m-dot" cx="363.6" cy="388.5" r="4.5"/>
+    </g>
+    <g aria-hidden="true">
+      <circle class="a-ring pulse" cx="345.8" cy="379.5" r="18" stroke-width="1.2"/>
+      <circle class="a-ring pulse p2" cx="345.8" cy="379.5" r="18" stroke-width="1.2"/>
+      <circle class="a-ring main" cx="345.8" cy="379.5" r="18" stroke-width="1.5"/>
+      <circle class="m-dot m-dest" cx="345.8" cy="379.5" r="6"/>
+    </g>
+    <g>
+      <text class="m-lab l1" x="338" y="326" text-anchor="middle">PUERTO VALLARTA</text>
+      <text class="m-lab m-sub l1" x="338" y="340" text-anchor="middle">PVR · 2½–3 h</text>
+      <text class="m-lab l2" x="392" y="414" text-anchor="start">MANZANILLO</text>
+      <text class="m-lab m-sub l2" x="392" y="428" text-anchor="start">ZLO · 1½ h</text>
+      <text class="m-lab cap" x="315.8" y="384.5" text-anchor="end">CAREYES</text>
+    </g>
+  </svg>
+  <figcaption>
+    <span class="lang es">Carretera 200, entre Manzanillo y Puerto Vallarta</span>
+    <span class="lang en">Highway 200, between Manzanillo and Puerto Vallarta</span>
+  </figcaption>
+</figure>
     <div class="duo" style="margin-top:clamp(40px,5vw,70px)">
       <div>
         <div class="eyebrow"><span class="lang es">Los aeropuertos</span><span class="lang en">The airports</span></div>
