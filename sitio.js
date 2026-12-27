@@ -201,3 +201,25 @@
     pinta();
   });
 })();
+
+/* ── Entradas al hacer scroll ──
+   Un solo observador para todo: secciones, fotos y el mapa. Si el sistema
+   pide menos movimiento, no se marca nada y todo queda visible. */
+(function () {
+  'use strict';
+  var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var objetivos = document.querySelectorAll('section > .wrap, section > .wrap-n, .g-big, .duo-img, .mapa-wrap, .car');
+  if (quieto || !('IntersectionObserver' in window)) {
+    objetivos.forEach(function (e) { e.classList.add('ver'); });
+    return;
+  }
+  objetivos.forEach(function (e) { e.classList.add('rv'); });
+  var obs = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      en.target.classList.add('ver');
+      obs.unobserve(en.target);   // una sola vez: reanimar al volver marea
+    });
+  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+  objetivos.forEach(function (e) { obs.observe(e); });
+})();
