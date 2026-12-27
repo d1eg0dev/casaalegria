@@ -67,9 +67,3 @@ content:
       - name: nota_en
         label: Nota al pie (inglés)
         type: text
-
-  - name: galeria
-    label: Galería de fotos
-    path: images
-    type: media
-    description: Arrastra fotos aquí. Se optimizan solas al subirlas, así que no te preocupes por el tamaño.

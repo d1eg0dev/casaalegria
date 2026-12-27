@@ -9,7 +9,9 @@ exactamente como está.
 Existe porque el dueño sube fotos desde el CMS tal como salen de la cámara.
 Sin esto, el sitio se llena de archivos de 20 MB y deja de cargar rápido.
 """
+import hashlib
 import io
+import json
 import pathlib
 import sys
 
@@ -61,6 +63,32 @@ def optimiza(ruta: pathlib.Path) -> str:
     return f"  {ruta.name}: {antes // 1024} KB → {despues // 1024} KB"
 
 
+def ligeras() -> None:
+    """Versiones WebP de 800 y 1600 px en images/w/, para que un teléfono no
+    baje la foto de 2500. Un registro de huellas evita rehacer las que no
+    cambiaron."""
+    destino = CARPETA / "w"
+    destino.mkdir(exist_ok=True)
+    registro = destino / "huellas.json"
+    huellas = json.loads(registro.read_text()) if registro.exists() else {}
+    nuevas = 0
+    for ruta in sorted(CARPETA.glob("alegria-*.jpg")):
+        h = hashlib.sha1(ruta.read_bytes()).hexdigest()
+        salidas = {a: destino / f"{ruta.stem}-{a}.webp" for a in (800, 1600)}
+        if huellas.get(ruta.stem) == h and all(s.exists() for s in salidas.values()):
+            continue
+        with Image.open(ruta) as im:
+            im = im.convert("RGB")
+            for ancho, salida in salidas.items():
+                w = min(ancho, im.width)
+                im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(
+                    salida, "WEBP", quality=80, method=5)
+        huellas[ruta.stem] = h
+        nuevas += 1
+    registro.write_text(json.dumps(huellas, indent=1, sort_keys=True) + "\n")
+    print(f"{nuevas} foto(s) con versiones ligeras nuevas.")
+
+
 def main() -> int:
     if not CARPETA.is_dir():
         print("No hay carpeta images/.")
@@ -85,6 +113,7 @@ def main() -> int:
             print(optimiza(ruta))
             tocadas += 1
 
+    ligeras()
     print(f"{tocadas} imagen(es) optimizada(s)." if tocadas else "Todas las imágenes ya cumplen.")
     return 0
 

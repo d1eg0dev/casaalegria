@@ -22,6 +22,8 @@ document.documentElement.classList.add('js');
     if (!mm) return;
     mm.classList.toggle('open', v);
     mm.setAttribute('aria-hidden', v ? 'false' : 'true');
+    if (burger) burger.setAttribute('aria-expanded', v ? 'true' : 'false');
+    if (v && mmX) mmX.focus();
     document.body.classList.toggle('lock', v);
   }
   if (burger) burger.addEventListener('click', function () { openMenu(!mm.classList.contains('open')); });
@@ -32,7 +34,7 @@ document.documentElement.classList.add('js');
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
     openMenu(false);
-    closeLb();
+    window.closeLb();
   });
 
   /* ── Idioma ── */
@@ -61,13 +63,13 @@ document.documentElement.classList.add('js');
     function show(i) {
       if (!group.length) return;
       idx = (i + group.length) % group.length;
-      lbImg.src = group[idx].currentSrc || group[idx].src;
+      lbImg.src = group[idx].src;
       lbImg.alt = group[idx].alt || '';
       lbCount.textContent = group.length > 1 ? (idx + 1) + ' / ' + group.length : '';
       lb.classList.toggle('solo', group.length < 2);
     }
     function openLb(img) {
-      var scope = img.closest('.gal, .wrap, section') || document;
+      var scope = img.closest('.car, .par, .dia, main') || document;
       group = [].slice.call(scope.querySelectorAll('img.z'));
       if (group.indexOf(img) < 0) group = [img];
       show(group.indexOf(img));
@@ -103,126 +105,104 @@ document.documentElement.classList.add('js');
 })();
 
 /* ── Tarifas ──
-   Se leen de data/tarifas.json en vez de ir escritas en el HTML, para que
-   el dueño las cambie desde el CMS sin tocar ninguna página. Si el archivo
-   no está o una temporada no tiene precio, se muestra "a consultar" en vez
-   de un hueco o un cero. */
+   Salen de data/tarifas.json, que el dueño edita desde el CMS. Mientras
+   ninguna temporada tenga precio, la sección completa queda oculta: tres
+   renglones que dicen "a consultar" no le sirven a nadie. */
 (function () {
   'use strict';
-  var cont = document.getElementById('tarifas');
-  if (!cont) return;
+  var sec = document.getElementById('sec-tarifas'),
+      cont = document.getElementById('tarifas');
+  if (!sec || !cont) return;
 
-  function esEs() { return document.documentElement.lang === 'es'; }
-
+  function dos(padre, etiqueta, es, en) {
+    [['es', es], ['en', en]].forEach(function (x) {
+      if (!x[1]) return;
+      var e = document.createElement(etiqueta);
+      e.className = x[0];
+      e.textContent = x[1];
+      padre.appendChild(e);
+    });
+  }
   fetch('data/tarifas.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (d) {
-      var moneda = d.moneda || 'USD';
-      var filas = (d.temporadas || []).map(function (t) {
-        var precio = (t.noche === null || t.noche === undefined || t.noche === '')
-          ? '<span class="t-v" data-es="A consultar" data-en="On request"></span>'
-          : '<span class="t-v">' + moneda.replace('USD', '$').replace('MXN', '$') +
-            Number(t.noche).toLocaleString('en-US') + '</span>';
-        var minimo = (t.min_noches)
-          ? '<div class="t-m" data-es="Mínimo ' + t.min_noches + ' noches" data-en="' + t.min_noches + '-night minimum"></div>'
-          : '<div class="t-m">' + moneda + '</div>';
-        return '<div class="tarifa">' +
-          '<div><div class="t-n" data-es="' + (t.es || '') + '" data-en="' + (t.en || '') + '"></div>' +
-          '<div class="t-c" data-es="' + (t.cuando_es || '') + '" data-en="' + (t.cuando_en || '') + '"></div></div>' +
-          '<div class="t-p">' + precio + minimo + '</div></div>';
-      }).join('');
-      cont.innerHTML = filas;
-      var nota = document.getElementById('tarifas-nota');
-      if (nota) { nota.dataset.es = d.nota_es || ''; nota.dataset.en = d.nota_en || ''; }
-      pinta();
+      var con = (d.temporadas || []).filter(function (t) { return Number(t.noche) > 0; });
+      if (!con.length) return;
+      con.forEach(function (t) {
+        var fila = document.createElement('div'), izq = document.createElement('div'), der = document.createElement('div');
+        fila.className = 'tarifa';
+        dos(izq, 'b', t.es, t.en);
+        dos(izq, 'small', t.cuando_es, t.cuando_en);
+        var p = document.createElement('b');
+        p.textContent = '$' + Number(t.noche).toLocaleString('en-US') + ' ' + (d.moneda || 'USD');
+        der.appendChild(p);
+        if (t.min_noches) dos(der, 'small', 'Mínimo ' + t.min_noches + ' noches', t.min_noches + '-night minimum');
+        fila.appendChild(izq); fila.appendChild(der);
+        cont.appendChild(fila);
+      });
+      dos(document.getElementById('tarifas-nota'), 'span', d.nota_es, d.nota_en);
+      sec.hidden = false;
     })
-    .catch(function () {
-      cont.innerHTML = '<div class="tarifa"><div class="t-n" data-es="Tarifas a consultar" data-en="Rates on request"></div></div>';
-      pinta();
-    });
-
-  function pinta() {
-    var k = esEs() ? 'es' : 'en';
-    document.querySelectorAll('#tarifas [data-es],#tarifas-nota[data-es]').forEach(function (el) {
-      el.textContent = el.dataset[k] || '';
-    });
-  }
-  // Volver a pintar cuando cambie el idioma.
-  new MutationObserver(pinta).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    .catch(function () { /* sin archivo no hay sección */ });
 })();
 
-/* ── Carrusel ──
-   Sin librería: scroll-snap hace el trabajo y el teclado y el dedo
-   funcionan solos. Las flechas y los puntos son encima de eso. */
+/* ── Formulario ──
+   Sin destinatario configurado no se envía nada, y se dice claro: peor que
+   no tener formulario es que alguien crea que su solicitud llegó. */
 (function () {
   'use strict';
-  document.querySelectorAll('.car').forEach(function (car) {
-    var pista = car.querySelector('.car-t');
-    if (!pista) return;
-    var fotos = [].slice.call(pista.children);
-    if (fotos.length < 2) {
-      car.querySelectorAll('.car-b,.car-d').forEach(function (e) { e.remove(); });
-      return;
-    }
-
-    var prev = car.querySelector('.car-p'),
-        next = car.querySelector('.car-n'),
-        dots = car.querySelector('.car-d');
-
-    if (dots) {
-      fotos.forEach(function (_, i) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.setAttribute('aria-label', 'Foto ' + (i + 1));
-        b.addEventListener('click', function () { ir(i); });
-        dots.appendChild(b);
-      });
-    }
-
-    function indice() {
-      return Math.round(pista.scrollLeft / pista.clientWidth);
-    }
-    function ir(i) {
-      pista.scrollTo({ left: i * pista.clientWidth, behavior: 'smooth' });
-    }
-    function pinta() {
-      var i = indice();
-      if (prev) prev.disabled = i <= 0;
-      if (next) next.disabled = i >= fotos.length - 1;
-      if (dots) [].slice.call(dots.children).forEach(function (b, n) {
-        b.classList.toggle('on', n === i);
-      });
-    }
-
-    if (prev) prev.addEventListener('click', function () { ir(indice() - 1); });
-    if (next) next.addEventListener('click', function () { ir(indice() + 1); });
-    pista.addEventListener('scroll', function () {
-      clearTimeout(pista._t);
-      pista._t = setTimeout(pinta, 90);
-    }, { passive: true });
-    window.addEventListener('resize', pinta);
-    pinta();
+  var f = document.getElementById('resv');
+  if (!f) return;
+  var lle = f.elements.llegada, sal = f.elements.salida;
+  var d = new Date(), hoy = new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  lle.min = sal.min = hoy;
+  lle.addEventListener('change', function () {
+    sal.min = lle.value || hoy;
+    if (sal.value && sal.value < sal.min) sal.value = '';
+  });
+  f.addEventListener('submit', function (e) {
+    if (f.dataset.activo === 'si') return;
+    e.preventDefault();
+    document.getElementById('aviso').hidden = false;
   });
 })();
 
-/* ── Entradas al hacer scroll ──
-   Un solo observador para todo: secciones, fotos y el mapa. Si el sistema
-   pide menos movimiento, no se marca nada y todo queda visible. */
+/* ── Carrusel ──
+   scroll-snap hace el trabajo; las flechas y la cuenta van encima. */
+document.querySelectorAll('.car').forEach(function (car) {
+  'use strict';
+  var pista = car.querySelector('.car-t'), n = pista.children.length,
+      prev = car.querySelector('.car-p'), next = car.querySelector('.car-n'),
+      num = car.querySelector('.car-num'), espera;
+  function indice() { return Math.round(pista.scrollLeft / pista.clientWidth); }
+  function ir(i) { pista.scrollTo({ left: i * pista.clientWidth, behavior: 'smooth' }); }
+  function pinta() {
+    var i = indice();
+    prev.disabled = i <= 0;
+    next.disabled = i >= n - 1;
+    num.textContent = (i + 1) + ' / ' + n;
+  }
+  prev.addEventListener('click', function () { ir(indice() - 1); });
+  next.addEventListener('click', function () { ir(indice() + 1); });
+  pista.addEventListener('scroll', function () { clearTimeout(espera); espera = setTimeout(pinta, 70); }, { passive: true });
+  window.addEventListener('resize', pinta);
+  pinta();
+});
+
+/* ── Entradas al bajar ── */
 (function () {
   'use strict';
-  var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var objetivos = document.querySelectorAll('section > .wrap, section > .wrap-n, .g-big, .duo-img, .mapbox, .car');
-  if (quieto || !('IntersectionObserver' in window)) {
-    objetivos.forEach(function (e) { e.classList.add('ver'); });
-    return;
-  }
-  objetivos.forEach(function (e) { e.classList.add('rv'); });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   var obs = new IntersectionObserver(function (entradas) {
     entradas.forEach(function (en) {
       if (!en.isIntersecting) return;
       en.target.classList.add('ver');
-      obs.unobserve(en.target);   // una sola vez: reanimar al volver marea
+      obs.unobserve(en.target);
     });
-  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
-  objetivos.forEach(function (e) { obs.observe(e); });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+  document.querySelectorAll('main .cab, main .foto, main .car, main .txt, main .cols, main .ico > li, main .cierre, main .nota, main .via, .mapa').forEach(function (e) {
+    if (e.parentElement.closest('.car')) return;   // el carrusel entra completo
+    e.classList.add('rv');
+    obs.observe(e);
+  });
 })();

@@ -1,34 +1,10 @@
 {
   "moneda": "USD",
-  "nota_es": "Tarifas por noche para la casa completa, hasta 8 huéspedes. No incluyen el 5% de servicio para el equipo, impuestos, súper ni bebidas.",
-  "nota_en": "Nightly rates for the whole house, up to 8 guests. They do not include the 5% staff service charge, taxes, groceries or drinks.",
+  "nota_es": "Tarifas por noche para la casa completa. La cuota de servicio del 5% para el equipo es aparte.",
+  "nota_en": "Nightly rates for the whole house. The 5% service charge for the staff is separate.",
   "temporadas": [
-    {
-      "id": "alta",
-      "es": "Temporada alta",
-      "en": "High season",
-      "cuando_es": "Navidad, Año Nuevo y Semana Santa",
-      "cuando_en": "Christmas, New Year and Easter week",
-      "noche": null,
-      "min_noches": null
-    },
-    {
-      "id": "media",
-      "es": "Temporada media",
-      "en": "Mid season",
-      "cuando_es": "Noviembre a abril, fuera de las fechas de temporada alta",
-      "cuando_en": "November to April, outside the high-season dates",
-      "noche": null,
-      "min_noches": null
-    },
-    {
-      "id": "baja",
-      "es": "Temporada baja",
-      "en": "Low season",
-      "cuando_es": "Mayo a octubre",
-      "cuando_en": "May to October",
-      "noche": null,
-      "min_noches": null
-    }
+    {"id": "alta", "es": "Temporada alta", "en": "High season", "cuando_es": "", "cuando_en": "", "noche": null, "min_noches": null},
+    {"id": "media", "es": "Temporada media", "en": "Mid season", "cuando_es": "", "cuando_en": "", "noche": null, "min_noches": null},
+    {"id": "baja", "es": "Temporada baja", "en": "Low season", "cuando_es": "", "cuando_en": "", "noche": null, "min_noches": null}
   ]
 }

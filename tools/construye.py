@@ -1,174 +1,144 @@
 #!/usr/bin/env python3
-"""Arma las páginas interiores de Casa Alegría.
-
-Escribe HTML estático plano: no hay build en producción ni dependencias en el
-sitio. Esto existe sólo para que el encabezado y el pie no se copien a mano en
-cinco archivos y se desincronicen. Si editas el encabezado, córrelo otra vez:
+"""Arma las cinco páginas de Casa Alegría, el sitemap y el robots.
 
     python3 tools/construye.py
 
-index.html NO se toca aquí: tiene su propio hero y sus datos estructurados.
+Escribe HTML estático: el sitio publicado no depende de nada de esto. Los
+textos están en paginas.py, los datos de contacto en ajustes.py. No editar los
+.html a mano, porque la siguiente corrida los reemplaza.
 """
-import pathlib, re
+import json
+import pathlib
+
+from ajustes import EN_REVISION, INSTAGRAM, SITIO, WHATSAPP
+from paginas import FORMULARIO, PAGINAS
+from piezas import cab, img, t
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-WA = "https://wa.me/523151300013"
-IG = "https://www.instagram.com/casaalegriacareyes/"
-SITIO = "https://casaalegria.mx"
 
 PAGS = [
-    ("la-casa.html",    "La casa",         "The House"),
-    ("las-suites.html", "Las suites",      "The Suites"),
-    ("servicios.html",  "Mesa y servicio", "Dining"),
-    ("careyes.html",    "Careyes",         "Careyes"),
+    ("la-casa.html", "La casa", "The House"),
+    ("las-suites.html", "Las suites", "The Suites"),
+    ("servicios.html", "Mesa y servicio", "Dining"),
+    ("careyes.html", "Careyes", "Careyes"),
 ]
+FUENTES = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Montserrat:wght@400;500;600&display=swap"
 
 
-def nav(actual):
-    out = []
-    for arch, es, en in PAGS:
-        aq = ' aria-current="page"' if arch == actual else ''
-        out.append(f'    <a href="{arch}"{aq}><span class="lang es">{es}</span><span class="lang en">{en}</span></a>')
-    return "\n".join(out)
+def redes():
+    r = []
+    if WHATSAPP:
+        r.append(f'<a href="https://wa.me/{WHATSAPP}">WhatsApp</a>')
+    if INSTAGRAM:
+        r.append(f'<a href="https://www.instagram.com/{INSTAGRAM}/">Instagram</a>')
+    return "".join(r)
 
 
-def menu(actual):
-    out = ['  <a class="mlink" href="./"><span class="lang es">Inicio</span><span class="lang en">Home</span></a>']
-    for arch, es, en in PAGS:
-        en_largo = {"Dining": "Dining &amp; Services", "Careyes": "Beyond the House"}.get(en, en)
-        out.append(f'  <a class="mlink" href="{arch}"><span class="lang es">{es}</span><span class="lang en">{en_largo}</span></a>')
-    out.append('  <a class="mlink" href="index.html#reservar"><span class="lang es">Reservar</span><span class="lang en">Enquire</span></a>')
-    return "\n".join(out)
+def datos():
+    return json.dumps({
+        "@context": "https://schema.org", "@type": "LodgingBusiness", "name": "Casa Alegría",
+        "description": PAGINAS["index.html"][0]["desc"], "url": SITIO + "/",
+        "image": [f"{SITIO}/images/alegria-{n:02d}.jpg" for n in (24, 3)],
+        "address": {"@type": "PostalAddress", "addressLocality": "Careyes", "addressRegion": "Jalisco", "addressCountry": "MX"},
+        "numberOfRooms": 4,
+        "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": n, "value": True} for n in
+                           ("Saltwater infinity pool", "Air conditioning", "Wi-Fi", "Private cook", "Full staff")],
+    }, ensure_ascii=False)
 
 
-CABEZA = """<!DOCTYPE html>
+def arma(arch, m, cuerpo):
+    ini = arch == "index.html"
+    url = f"{SITIO}/" if ini else f"{SITIO}/{arch}"
+    res = "#reservar" if ini else "index.html#reservar"
+    nav = "\n".join(f'    <a href="{a}"{" aria-current=%spage%s" % (chr(34), chr(34)) if a == arch else ""}>{t(es, en)}</a>' for a, es, en in PAGS)
+    menu = "\n".join(f'  <a class="mlink" href="{a}">{t(es, en)}</a>' for a, es, en in [("./", "Inicio", "Home"), *PAGS, (res, "Reservar", "Inquire")])
+    r = redes()
+    lugar = f'<p class="lugar">{t("Playa Rosa, Careyes. Costa del Pacífico, México", "Playa Rosa, Careyes. Mexico’s Pacific Coast")}</p>' if ini else ""
+    boton = f'<a class="btn btn-foto" href="{res}">{t("Consultar fechas", "Check dates")}</a>' if ini else ""
+    reservar = FORMULARIO if ini else f'''<section class="reservar">
+<div class="cab"><h2>{t("Cuéntanos tus fechas", "Tell us your dates")}</h2>
+<p class="lead">{t("Escríbenos y te respondemos con disponibilidad y tarifas.", "Send us a note and we will reply with availability and rates.")}</p>
+<a class="btn btn-1" href="{res}">{t("Consultar fechas", "Check dates")}</a></div>
+</section>'''
+    html = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{titulo}</title>
-<meta name="description" content="{desc}">
-<link rel="canonical" href="{sitio}/{arch}">
-<meta property="og:type" content="article">
-<meta property="og:title" content="{titulo}">
-<meta property="og:description" content="{desc}">
-<meta property="og:image" content="{sitio}/images/{og}">
-<meta property="og:url" content="{sitio}/{arch}">
+<title>{m["titulo"]}</title>
+<meta name="description" content="{m["desc"]}">
+{'<meta name="robots" content="noindex">' if EN_REVISION else ""}
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{m["titulo"]}">
+<meta property="og:description" content="{m["desc"]}">
+<meta property="og:image" content="{SITIO}/images/og-portada.jpg">
+<meta property="og:url" content="{url}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="{sitio}/images/{og}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="sitio.css">
+<link href="{FUENTES}" rel="stylesheet">
+<link rel="stylesheet" href="sitio.css?v=5">
+{f'<script type="application/ld+json">{datos()}</script>' if ini else ""}
 </head>
 <body>
 
 <header id="hd">
-  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  <button class="burger" id="burger" type="button" aria-label="Menu" aria-controls="mm" aria-expanded="false"><span></span><span></span><span></span></button>
   <nav class="navh">
 {nav}
   </nav>
-  <a class="brand" href="./">Casa Alegría<span>Careyes · México</span></a>
+  <a class="brand" href="./">Casa Alegría</a>
   <div class="nr">
-    <div class="langsw">
-      <button data-l="es">ES</button><i>/</i><button data-l="en" class="on">EN</button>
-    </div>
-    <a class="btn btn-cta" href="index.html#reservar"><span class="lang es">Reservar</span><span class="lang en">Enquire</span></a>
+    <div class="langsw"><button type="button" data-l="es" aria-label="Español">ES</button><button type="button" data-l="en" class="on" aria-label="English">EN</button></div>
+    <a class="btn btn-foto" href="{res}">{t("Reservar", "Inquire")}</a>
   </div>
 </header>
 
 <nav id="mm" aria-hidden="true">
-  <button id="mmX">Cerrar / Close</button>
+  <button id="mmX" type="button">{t("Cerrar", "Close")}</button>
 {menu}
-  <div class="mm-foot">
-    <a href="{wa}">WhatsApp</a><i>·</i>
-    <a href="{ig}">Instagram</a>
-  </div>
+  {f'<div class="redes">{r}</div>' if r else ""}
 </nav>
 
-<div class="hero">
-  <img src="images/{heroimg}" alt="{heroalt}" fetchpriority="high">
-  <div class="hero-in">
-    <h1><span class="lang es">{h1es}</span><span class="lang en">{h1en}</span></h1>
-  </div>
+<div class="hero{" hero-1" if ini else ""}">
+  {img(m["foto"], m["alt"], "100vw", zoom=False, prisa=True)}
+  <div class="hero-in">{lugar}<h1>{t(*m["h1"])}</h1>{boton}</div>
 </div>
-"""
 
-PIE = """
-<section class="band-dark" style="padding:clamp(64px,8vw,110px) 0">
-  <div class="wrap-n" style="text-align:center">
-    <div class="eyebrow"><span class="lang es">Reservar</span><span class="lang en">Enquire</span></div>
-    <h2 style="margin-bottom:18px"><span class="lang es">Cuéntanos tus fechas</span><span class="lang en">Tell us your dates</span></h2>
-    <p class="lead" style="margin-bottom:30px">
-      <span class="lang es">Te respondemos el mismo día con disponibilidad y tarifas.</span>
-      <span class="lang en">We come back the same day with availability and rates.</span>
-    </p>
-    <a class="btn btn-brand" href="index.html#reservar"><span class="lang es">Solicitar fechas</span><span class="lang en">Check dates</span></a>
-  </div>
-</section>
+<main>
+{cuerpo}
+</main>
+
+{reservar}
 
 <footer>
-  <div class="wrap">
-    <div class="fgrid">
-      <div class="fbrand">
-        <div class="fw">Casa Alegría</div>
-        <p class="lang es">Villa privada de cuatro suites en Careyes, Jalisco, México.</p>
-        <p class="lang en">A private four-suite villa in Careyes, Jalisco, Mexico.</p>
-      </div>
-      <div>
-        <h5><span class="lang es">La casa</span><span class="lang en">The house</span></h5>
-        <ul>
-          <li><a href="la-casa.html"><span class="lang es">La casa</span><span class="lang en">The House</span></a></li>
-          <li><a href="las-suites.html"><span class="lang es">Las suites</span><span class="lang en">The Suites</span></a></li>
-          <li><a href="servicios.html"><span class="lang es">Mesa y servicio</span><span class="lang en">Dining &amp; Services</span></a></li>
-          <li><a href="careyes.html"><span class="lang es">Careyes</span><span class="lang en">Beyond the House</span></a></li>
-        </ul>
-      </div>
-      <div>
-        <h5><span class="lang es">Contacto</span><span class="lang en">Contact</span></h5>
-        <ul>
-          <li><a href="index.html#reservar"><span class="lang es">Reservar</span><span class="lang en">Enquire</span></a></li>
-          <li><a href="{wa}">WhatsApp</a></li>
-          <li><a href="{ig}">Instagram</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="fbot">
-      <span>© <span id="yr">2027</span> Casa Alegría · Careyes, Jalisco, México</span>
-      <span class="credit">
-        <span class="lang es">Fotografía de </span><span class="lang en">Photography by </span>
-        <a href="https://diananavas.com">Diana Navas</a>
-      </span>
-    </div>
-  </div>
+  <div class="fw">Casa Alegría</div>
+  <nav>{"".join(f'<a href="{a}">{t(es, en)}</a>' for a, es, en in PAGS)}<a href="{res}">{t("Reservar", "Inquire")}</a>{r}</nav>
+  <div class="fbot"><span>© <span id="yr">2026</span> Casa Alegría. Careyes, Jalisco, México</span>
+  <span>{t("Fotografía de", "Photography by")} <a href="https://diananavas.com">Diana Navas</a></span></div>
 </footer>
 
-<div id="lb" role="dialog" aria-modal="true">
-  <button class="lb-x">Cerrar / Close</button>
-  <button class="lb-nav lb-prev" aria-label="Previous">‹</button>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Photo">
+  <button class="lb-x" type="button">{t("Cerrar", "Close")}</button>
   <img alt="">
-  <button class="lb-nav lb-next" aria-label="Next">›</button>
+  <button class="lb-nav lb-prev" type="button" aria-label="Previous">‹</button>
   <div class="lb-count"></div>
+  <button class="lb-nav lb-next" type="button" aria-label="Next">›</button>
 </div>
 
-<script src="sitio.js"></script>
+<script src="sitio.js?v=5"></script>
 </body>
 </html>
-"""
-
-
-def arma(arch, meta, cuerpo):
-    html = CABEZA.format(nav=nav(arch), menu=menu(arch), wa=WA, ig=IG,
-                         sitio=SITIO, arch=arch, **meta)
-    html += cuerpo
-    html += PIE.format(wa=WA, ig=IG)
+'''
     (RAIZ / arch).write_text(html, encoding="utf-8")
     return len(html)
 
 
 if __name__ == "__main__":
-    from paginas import PAGINAS
     for arch, (meta, cuerpo) in PAGINAS.items():
-        n = arma(arch, meta, cuerpo)
-        print(f"  {arch:18s} {n//1024} KB")
+        print(f"  {arch:18s} {arma(arch, meta, cuerpo) // 1024} KB")
+    urls = "\n".join(f"  <url><loc>{SITIO}/{'' if a == 'index.html' else a}</loc></url>" for a in PAGINAS)
+    (RAIZ / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n')
+    (RAIZ / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITIO}/sitemap.xml\n")
     print("listo")
