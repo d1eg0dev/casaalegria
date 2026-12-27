@@ -399,3 +399,18 @@ html.js .m-guia{opacity:0}
    con la misma fuerza, o el icono se va arriba del texto. */
 html[lang=es] .feats li.lang.es,
 html[lang=en] .feats li.lang.en{display:flex!important}
+
+/* ── Cómo llegar: las tres vías, en tarjetas ──
+   Antes eran dos columnas desiguales que mezclaban aeropuertos con avisos
+   de la casa. Ahora cada cosa tiene su bloque. */
+.vias{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.6vw,34px);margin-top:clamp(40px,5vw,64px)}
+.via{background:var(--card);border:1px solid var(--line);padding:clamp(24px,2.6vw,32px)}
+.via svg{width:26px;height:26px;stroke:var(--ink2);stroke-width:1.15;fill:none;stroke-linecap:round;stroke-linejoin:round;margin-bottom:18px;opacity:.9}
+.via-t{font-family:var(--serif);font-size:25px;font-weight:300;letter-spacing:.015em;line-height:1.2}
+.via-s{font-size:10.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--coral);margin:9px 0 14px}
+.via p{font-size:14px;color:var(--ink2);line-height:1.75;margin:0}
+.via-nota{width:min(680px,100%);margin:clamp(30px,4vw,44px) auto 0;text-align:center;font-size:14px;color:var(--ink2)}
+@media(max-width:860px){.vias{grid-template-columns:1fr}}
+/* El título de la tarjeta lleva spans bilingües: que no se partan en dos líneas. */
+.via-t .lang{display:none}
+html[lang=es] .via-t .lang.es,html[lang=en] .via-t .lang.en{display:inline!important}
