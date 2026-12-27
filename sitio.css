@@ -196,7 +196,10 @@ p+p{margin-top:21px}
    se ve descentrada: por eso se escapa del contenedor de forma simétrica
    con márgenes negativos iguales, no con un ancho mayor. */
 .g-big{margin:clamp(48px,7vw,96px) auto;width:100%}
-.g-ancha{width:min(1420px,94vw);margin-left:50%;transform:translateX(-50%)}
+/* Se escapa del contenedor con margenes negativos iguales, no con
+   transform: la animacion de entrada tambien usa transform y lo pisaba,
+   lo que mandaba la foto de lado. */
+.g-ancha{width:auto;margin-inline:calc((100% - min(1420px, 94vw)) / 2)}
 .g-full{width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
 .g-full img{aspect-ratio:21/9;object-fit:cover}
 .g-big img{width:100%;aspect-ratio:3/2;object-fit:cover}

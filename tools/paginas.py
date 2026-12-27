@@ -288,10 +288,23 @@ SERVICIOS = ("""
   </div>
 </section>
 
-<div class="wrap"><figure class="g-big"><img class="z" src="images/alegria-05.jpg" alt="The dining table under the palapa at Casa Alegría, set with a view of the pool" loading="lazy"></figure></div>
+<div class="wrap"><figure class="g-big g-ancha"><img class="z" src="images/alegria-04.jpg" alt="The open-air living room under the palapa, where the day begins and ends" loading="lazy"></figure></div>
 
 <section class="band">
-  <div class="wrap-n">
+  <div class="wrap">
+  <div class="car">
+    <div class="car-t">
+      <figure><img class="z" src="images/alegria-05.jpg" alt="The dining table under the palapa, set with a view over the pool" loading="lazy"></figure>
+      <figure><img class="z" src="images/alegria-06.jpg" alt="The main kitchen of the Ocean House, where Chalyn cooks" loading="lazy"></figure>
+      <figure><img class="z" src="images/alegria-09.jpg" alt="The terrace table under the pergola, set for a long lunch" loading="lazy"></figure>
+    </div>
+    <button class="car-b car-p" type="button" aria-label="Anterior">&lsaquo;</button>
+    <button class="car-b car-n" type="button" aria-label="Siguiente">&rsaquo;</button>
+  </div>
+  <div class="car-d"></div>
+  <div class="car-cap"><span class="lang es">La mesa de la palapa, la cocina y la terraza</span><span class="lang en">The palapa table, the kitchen and the terrace</span></div>
+  </div>
+  <div class="wrap-n" style="margin-top:clamp(44px,5vw,72px)">
     <div style="text-align:center">
       <div class="eyebrow"><span class="lang es">La mesa</span><span class="lang en">At the table</span></div>
       <h2><span class="lang es">Cocina de costa</span><span class="lang en">Coastal cooking</span></h2>
@@ -310,6 +323,8 @@ SERVICIOS = ("""
     </div>
   </div>
 </section>
+
+<div class="wrap"><figure class="g-big g-ancha"><img class="z" src="images/alegria-15.jpg" alt="The Jungle House kitchen, with its stone island and coloured stools" loading="lazy"></figure></div>
 
 <section>
   <div class="wrap-n">
@@ -338,6 +353,8 @@ CAREYES = ("""
     <p class="lang en">Careyes has stayed small, quiet and set apart, a rare find in Mexico.</p>
   </div>
 </section>
+
+<div class="wrap"><figure class="g-big g-ancha"><img class="z" src="images/alegria-23.jpg" alt="The pool glowing turquoise at dusk, with the jungle beyond" loading="lazy"></figure></div>
 
 <section class="band">
   <div class="wrap">
@@ -379,6 +396,8 @@ CAREYES = ("""
     </ul>
   </div>
 </section>
+
+<div class="wrap"><figure class="g-big g-ancha"><img class="z" src="images/alegria-01.jpg" alt="The infinity pool and the palapa, with the Pacific at the end of the canyon" loading="lazy"></figure></div>
 
 <section class="band">
   <div class="wrap">
