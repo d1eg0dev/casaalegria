@@ -1,26 +1,36 @@
 /* Casa Alegría · Playa Rosa, Careyes
-   Mismo nivel de oficio que el resto de las villas del portafolio
-   (Cormorant Garamond en display, tracking negativo, mucho aire),
-   pero con identidad propia: Copal es arena y ámbar del desierto;
-   Alegría es la casa blanca, el rojo de los textiles mexicanos
-   y el verde de la selva que la rodea por tres lados. */
+
+   ESTRUCTURA DE COLOR
+   Todos los neutros salen de una sola raíz cálida (#221F1A), así que
+   fondo, texto y superficies oscuras comparten temperatura y nunca
+   pelean entre sí. Antes los neutros iban desviados al verde y el
+   acento era rojo: complementarios, y se notaba.
+
+   Un solo acento, la terracota, y aparece en pocos lugares a propósito:
+   etiquetas de sección, el filete corto, el punto activo del carrusel y
+   el botón principal. Nada más. Los iconos y los títulos van en neutro.
+   Un acento repartido por todas partes es lo que se ve desacomodado. */
 :root{
-  --shell:#F7F5F2;        /* muro blanco de la casa, apenas cálido */
-  --shell-2:#EDEAE4;      /* fondo alterno */
+  /* neutros cálidos, una sola familia */
+  --shell:#F8F6F2;        /* página */
+  --shell-2:#F0ECE5;      /* banda alterna */
   --white:#FFFFFF;
-  --ink:#1E2420;          /* casi negro, desviado al verde */
-  --ink2:#6A7069;         /* texto secundario */
-  --deep:#16211B;         /* superficie oscura: la selva de noche */
-  --coral:#C8553D;        /* el rojo de los cojines y las rayas */
-  --coral-d:#AC4631;
-  --coral-l:#DB7158;
-  --leaf:#4A6B4F;         /* verde de apoyo, muy medido */
-  --on-dark:#F2EFE9;
-  --line:rgba(30,36,32,.14);
+  --ink:#221F1A;          /* texto y superficies oscuras */
+  --ink2:#7A7268;         /* texto secundario, mismo tono que --ink */
+  --deep:#221F1A;
+  --on-dark:#F0ECE5;
+  --line:rgba(34,31,26,.13);
+
+  /* un solo acento */
+  --coral:#A85A42;        /* terracota */
+  --coral-d:#8E4A35;
+  --coral-l:#C27A61;
+
   --ease:cubic-bezier(.25,.46,.45,.94);
   --serif:'Cormorant Garamond',Georgia,serif;
   --sans:'DM Sans',system-ui,sans-serif;
-  /* alias, para no tocar cada regla de abajo */
+
+  /* alias internos */
   --text-primary:var(--ink);--text-secondary:var(--ink2);
   --chukum:var(--shell);--chukum2:var(--shell-2);--card:var(--white);
   --sol:var(--coral);--solD:var(--coral-d);--jungla:var(--deep);
@@ -94,6 +104,9 @@ html[lang=es] .lang.es,html[lang=en] .lang.en{display:revert!important}
 .wrap-n{width:min(760px,92vw);margin:0 auto}
 section{padding:clamp(80px,10.5vw,160px) 0}
 .eyebrow{font-size:10.5px;font-weight:400;letter-spacing:.35em;text-transform:uppercase;color:var(--sol);margin-bottom:20px}
+/* REGLA: el serif es SOLO para titulos de prosa (h1, h2, h3). Todo lo
+   demas (cuerpo, etiquetas, nav, botones, cifras) va en DM Sans. Sin
+   excepciones: mezclar los dos en el mismo bloque es lo que se ve sucio. */
 h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.16;letter-spacing:.022em}
 h2{font-size:clamp(30px,4.2vw,54px);margin-bottom:26px}
 h2 em,h3 em{font-style:italic;color:inherit}
@@ -118,7 +131,7 @@ p+p{margin-top:17px}
 /* ── Hero de páginas interiores ── */
 .hero{position:relative;height:66vh;min-height:430px;overflow:hidden;background:var(--jungla)}
 .hero img{width:100%;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(20,26,22,.55) 0%,rgba(20,26,22,.18) 45%,rgba(20,26,22,.55) 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(26,23,19,.58) 0%,rgba(26,23,19,.16) 45%,rgba(26,23,19,.58) 100%)}
 .hero-in{position:absolute;inset:auto 0 0;z-index:2;padding:0 34px clamp(44px,6vh,72px);color:#fff;text-align:center}
 .hero-in h1{font-size:clamp(36px,5.8vw,72px);font-weight:300;letter-spacing:-.025em}
 
@@ -140,9 +153,35 @@ p+p{margin-top:17px}
 .hour p{font-size:14.5px;color:var(--ink2);line-height:1.72}
 
 /* ── Lista de características ── */
-.feats{columns:2;column-gap:56px;list-style:none}
-.feats li{break-inside:avoid;padding:13px 0 13px 26px;position:relative;font-size:15px;color:var(--ink2);border-bottom:1px solid var(--line)}
-.feats li::before{content:"";position:absolute;left:0;top:22px;width:7px;height:7px;background:var(--sol);border-radius:50%}
+/* Rejilla de caracteristicas: icono + etiqueta corta. Sin lineas ni
+   vinetas: con 11 renglones subrayados parecia una factura. */
+.feats{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(22px,2.6vw,38px) clamp(24px,3vw,46px)}
+.feats li{display:flex;gap:14px;align-items:flex-start;font-size:14.5px;line-height:1.6;color:var(--ink2)}
+.feats li svg{flex:none;width:21px;height:21px;stroke:var(--ink2);stroke-width:1.25;fill:none;stroke-linecap:round;stroke-linejoin:round;margin-top:1px;opacity:.95}
+.feats li b{display:block;color:var(--ink);font-weight:500;font-size:14.5px;margin-bottom:2px}
+.feats-2{grid-template-columns:repeat(2,1fr)}
+.feats-1{grid-template-columns:1fr}
+@media(max-width:900px){.feats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.feats,.feats-2{grid-template-columns:1fr}}
+
+/* ── Carrusel ──
+   Para los cuartos: una foto grande a la vez se lee mucho mejor que una
+   rejilla de miniaturas desacomodadas. Arrastra con el dedo en movil. */
+.car{position:relative;overflow:hidden}
+.car-t{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none}
+.car-t::-webkit-scrollbar{display:none}
+.car-t>figure{flex:0 0 100%;scroll-snap-align:center;margin:0;min-width:0}
+.car-t img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.car-b{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border:0;background:rgba(255,255,255,.88);color:var(--ink);cursor:pointer;font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center;transition:background .3s var(--ease),opacity .3s var(--ease);opacity:0}
+.car:hover .car-b{opacity:1}
+.car-b:hover{background:#fff}
+.car-b[disabled]{opacity:0!important;pointer-events:none}
+.car-p{left:0}.car-n{right:0}
+.car-d{display:flex;gap:7px;justify-content:center;margin-top:14px}
+.car-d button{width:22px;height:2px;border:0;padding:0;background:var(--line);cursor:pointer;transition:background .3s var(--ease)}
+.car-d button.on{background:var(--coral)}
+.car-cap{margin-top:12px;font-size:12px;color:var(--ink2);text-align:center;letter-spacing:.02em}
+@media(max-width:760px){.car-b{display:none}}
 
 /* ── Galería ── */
 .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -175,7 +214,7 @@ footer{background:var(--chukum2);border-top:1px solid var(--line);padding:80px 0
 .fgrid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:50px;margin-bottom:58px}
 .fw{font-family:var(--serif);text-transform:uppercase;font-size:18px;letter-spacing:.3em;text-indent:.3em;margin-bottom:12px}
 .fbrand p{font-size:12.5px;color:var(--ink2);max-width:300px}
-footer h5{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--sol);margin-bottom:18px}
+footer h5{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink);margin-bottom:18px}
 footer ul{list-style:none}
 footer li{margin-bottom:10px;font-size:13.5px;color:var(--ink2)}
 footer li a:hover{color:var(--sol)}
@@ -186,7 +225,7 @@ footer li a:hover{color:var(--sol)}
 
 /* ── Lightbox ── */
 img.z{cursor:zoom-in}
-#lb{position:fixed;inset:0;z-index:90;background:rgba(18,24,20,.95);display:none;align-items:center;justify-content:center;padding:5vh 4vw}
+#lb{position:fixed;inset:0;z-index:90;background:rgba(26,23,19,.96);display:none;align-items:center;justify-content:center;padding:5vh 4vw}
 #lb.open{display:flex}
 #lb img{max-width:92vw;max-height:82vh;object-fit:contain;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .lb-x{position:absolute;top:22px;right:28px;background:none;border:0;color:#fff;font:300 12px var(--sans);letter-spacing:.3em;text-transform:uppercase;cursor:pointer;padding:8px}
@@ -229,23 +268,29 @@ img.z{cursor:zoom-in}
 }
 /* El pie del hero cae sobre zonas claras de la foto: un poco más de velo
    para que el botón y el texto siempre se lean. */
-.hero-home::after{background:linear-gradient(to bottom,rgba(16,22,18,.42) 0%,rgba(16,22,18,.06) 28%,rgba(16,22,18,.20) 50%,rgba(16,22,18,.82) 100%)}
+.hero-home::after{background:linear-gradient(to bottom,rgba(26,23,19,.42) 0%,rgba(26,23,19,.06) 28%,rgba(26,23,19,.20) 50%,rgba(26,23,19,.84) 100%)}
 
 /* Velo bajo el encabezado mientras está sobre la foto: hay heroes con
    zonas claras arriba (la palapa, el ventanal de la Casa de la Selva) y
    la nav en blanco se perdía. Desaparece al hacer scroll, cuando el
    encabezado ya tiene fondo propio. */
 #hd::before{content:"";position:absolute;inset:0 0 auto;height:150px;pointer-events:none;z-index:-1;
-  background:linear-gradient(to bottom,rgba(16,22,18,.5),rgba(16,22,18,0));transition:opacity .4s var(--ease)}
+  background:linear-gradient(to bottom,rgba(26,23,19,.5),rgba(26,23,19,0));transition:opacity .4s var(--ease)}
 #hd.sc::before{opacity:0}
 
 /* ── Tarifas ── */
 .tarifas{border-top:1px solid var(--line)}
+.tarifa{padding:20px 0}
 .tarifa{display:grid;grid-template-columns:1fr auto;gap:10px 28px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
-.tarifa .t-n{font-family:var(--serif);font-size:23px;line-height:1.2}
+.tarifa .t-n{font-size:17px;font-weight:400;letter-spacing:-.005em}
 .tarifa .t-c{font-size:13px;color:var(--ink2);margin-top:4px}
 .tarifa .t-p{text-align:right;white-space:nowrap}
-.tarifa .t-v{font-family:var(--serif);font-size:26px;line-height:1.1}
+.tarifa .t-v{font-size:21px;font-weight:300;letter-spacing:-.01em}
 .tarifa .t-m{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin-top:5px}
 .tarifas-nota{font-size:12.5px;color:var(--ink2);margin-top:22px;line-height:1.7}
 @media(max-width:620px){.tarifa{grid-template-columns:1fr}.tarifa .t-p{text-align:left}}
+
+/* Texto de cada suite: columna angosta y centrada bajo su carrusel.
+   Leerlo a todo lo ancho de la página cansa. */
+.suite-txt{width:min(640px,100%);margin:30px auto 0}
+.suite-txt p{font-size:15px}

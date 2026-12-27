@@ -57,10 +57,17 @@ LA_CASA = ("""
         <p class="lang en">Outside, a long dining table under a pergola sets the stage for leisurely breakfasts and lunches. It sits between the Serena terrace and a sunken fire pit lounge for gathering on rare cool evenings.</p>
       </div>
     </div>
-    <div class="gal gal-2" style="margin-top:28px">
-      <img class="z" src="images/alegria-06.jpg" alt="The main kitchen of the Ocean House, with an island and bar stools" loading="lazy">
-      <img class="z" src="images/alegria-08.jpg" alt="The sunken fire pit lounge under a branch pergola at Casa Alegría" loading="lazy">
+  <div class="car">
+    <div class="car-t">
+      <figure><img class="z" src="images/alegria-07.jpg" alt="The Ocean House living room, with soaring ceilings and tall windows opening to the jungle" loading="lazy"></figure>
+      <figure><img class="z" src="images/alegria-06.jpg" alt="The main kitchen of the Ocean House, with an island and bar stools" loading="lazy"></figure>
+      <figure><img class="z" src="images/alegria-08.jpg" alt="The sunken fire pit lounge under a branch pergola" loading="lazy"></figure>
     </div>
+    <button class="car-b car-p" type="button" aria-label="Anterior">&lsaquo;</button>
+    <button class="car-b car-n" type="button" aria-label="Siguiente">&rsaquo;</button>
+  </div>
+  <div class="car-d"></div>
+  <div class="car-cap"><span class="lang es">Sala, cocina y fogón de la Casa del Mar</span><span class="lang en">The living room, kitchen and fire pit of the Ocean House</span></div>
   </div>
 </section>
 
@@ -79,10 +86,17 @@ LA_CASA = ("""
         <p class="lang en">In the kitchen, a stone island with bright red, yellow, blue and green stools is where everyone ends up, for a chat or a late-night snack. Wide doors fold open to a terrace with a table and four chairs under a pergola, so the living room and kitchen spill out into the jungle.</p>
       </div>
     </div>
-    <div class="gal gal-2" style="margin-top:28px">
-      <img class="z" src="images/alegria-15.jpg" alt="The Jungle House kitchen, with a stone island and brightly colored stools" loading="lazy">
-      <img class="z" src="images/alegria-17.jpg" alt="The Jungle House living room and kitchen opening onto the terrace" loading="lazy">
+  <div class="car">
+    <div class="car-t">
+      <figure><img class="z" src="images/alegria-16.jpg" alt="The Jungle House living room, with hand-painted stripes in the colors of Mexican textiles" loading="lazy"></figure>
+      <figure><img class="z" src="images/alegria-15.jpg" alt="The Jungle House kitchen, with a stone island and brightly colored stools" loading="lazy"></figure>
+      <figure><img class="z" src="images/alegria-17.jpg" alt="The Jungle House living room and kitchen opening onto the terrace" loading="lazy"></figure>
     </div>
+    <button class="car-b car-p" type="button" aria-label="Anterior">&lsaquo;</button>
+    <button class="car-b car-n" type="button" aria-label="Siguiente">&rsaquo;</button>
+  </div>
+  <div class="car-d"></div>
+  <div class="car-cap"><span class="lang es">Sala y cocina de la Casa de la Selva</span><span class="lang en">The living room and kitchen of the Jungle House</span></div>
   </div>
 </section>
 
@@ -146,18 +160,22 @@ LAS_SUITES = ("""
         <h3>Maya</h3>
         <span class="suite-where"><span class="lang es">Casa del Mar · planta alta</span><span class="lang en">Ocean House · upper floor</span></span>
       </div>
-      <div class="duo duo-wide" style="margin-top:26px">
-        <div class="duo-img"><img class="z" src="images/alegria-13.jpg" alt="The Maya Suite, the primary suite on the top floor of the Ocean House" loading="lazy"></div>
-        <div>
-          <p class="lang es">La suite principal lleva el nombre de Maya y ocupa todo el piso alto de la Casa del Mar. Un ventanal enmarca el Pacífico por encima de la copa de los árboles, así que despiertas con la calma del mar y puedes ver el atardecer desde la cama. La vista sigue hasta el baño, donde puedes meterte a la tina mientras el cielo se pone naranja y rosa.</p>
+      <div class="car">
+        <div class="car-t">
+      <figure><img class="z" src="images/alegria-13.jpg" alt="The Maya Suite, the primary suite on the top floor of the Ocean House" loading="lazy"></figure>
+      <figure><img class="z" src="images/alegria-12.jpg" alt="The terrace of the Maya Suite, under a pergola with a view to the Pacific" loading="lazy"></figure>
+      <figure><img class="z" src="images/alegria-21.jpg" alt="Morning light on the Maya terrace, with the jungle close by" loading="lazy"></figure>
+        </div>
+        <button class="car-b car-p" type="button" aria-label="Anterior">&lsaquo;</button>
+        <button class="car-b car-n" type="button" aria-label="Siguiente">&rsaquo;</button>
+      </div>
+      <div class="car-d"></div>
+      <div class="car-cap"><span class="lang es">La suite principal y su terraza</span><span class="lang en">The primary suite and its terrace</span></div>
+      <div class="suite-txt">
+        <p class="lang es">La suite principal lleva el nombre de Maya y ocupa todo el piso alto de la Casa del Mar. Un ventanal enmarca el Pacífico por encima de la copa de los árboles, así que despiertas con la calma del mar y puedes ver el atardecer desde la cama. La vista sigue hasta el baño, donde puedes meterte a la tina mientras el cielo se pone naranja y rosa.</p>
           <p class="lang es">Dos lavabos miran a la selva y un vestidor amplio resuelve lo que haga falta. Afuera, en la terraza, un camastro bajo una pérgola y dos sillas son el lugar para el café de la mañana, una copa al caer el sol o la última bebida bajo las estrellas.</p>
           <p class="lang en">The primary suite is named for Maya and takes up the entire top floor of the Ocean House. A picture window frames the Pacific above the jungle canopy, so you wake to the tranquility of the ocean and can enjoy the sunset from the comfort of your bed. The view carries into the bathroom, where you can soak in the tub as the sky turns orange and pink.</p>
           <p class="lang en">Two sinks face the jungle, and a large walk-in closet accommodates your every need. Outside on the terrace, a daybed under a pergola and two chairs are perfect for your morning coffee, drinks as the sun is setting, or a nightcap under the stars.</p>
-        </div>
-      </div>
-      <div class="gal gal-2" style="margin-top:24px">
-        <img class="z" src="images/alegria-12.jpg" alt="The terrace of the Maya Suite, under a pergola with a view to the Pacific" loading="lazy">
-        <img class="z" src="images/alegria-21.jpg" alt="Morning light on the terrace at Casa Alegría, with the jungle close by" loading="lazy">
       </div>
     </div>
 
@@ -166,18 +184,22 @@ LAS_SUITES = ("""
         <h3>Serena</h3>
         <span class="suite-where"><span class="lang es">Casa del Mar · planta baja</span><span class="lang en">Ocean House · ground floor</span></span>
       </div>
-      <div class="duo duo-wide rev" style="margin-top:26px">
-        <div class="duo-img"><img class="z" src="images/alegria-09.jpg" alt="The Serena Suite terrace, shaded by a pergola and opening to the garden" loading="lazy"></div>
-        <div>
-          <p class="lang es">Hace honor a su nombre: está en una esquina tranquila de la Casa del Mar. Abres las puertas corredizas y entra el jardín, con bugambilias, flores olorosas y el mar asomándose entre los árboles. Afuera, una pérgola da sombra a dos sillas y una mesa, un rincón apacible para dejar correr la tarde.</p>
+      <div class="car">
+        <div class="car-t">
+      <figure><img class="z" src="images/alegria-09.jpg" alt="The Serena Suite terrace, shaded by a pergola and opening to the garden" loading="lazy"></figure>
+      <figure><img class="z" src="images/alegria-10.jpg" alt="Afternoon light through the pergola on the Serena terrace" loading="lazy"></figure>
+      <figure><img class="z" src="images/alegria-11.jpg" alt="A bright corner of the Ocean House with striped cushions" loading="lazy"></figure>
+        </div>
+        <button class="car-b car-p" type="button" aria-label="Anterior">&lsaquo;</button>
+        <button class="car-b car-n" type="button" aria-label="Siguiente">&rsaquo;</button>
+      </div>
+      <div class="car-d"></div>
+      <div class="car-cap"><span class="lang es">La terraza de Serena, a unos pasos de la alberca</span><span class="lang en">The Serena terrace, steps from the pool</span></div>
+      <div class="suite-txt">
+        <p class="lang es">Hace honor a su nombre: está en una esquina tranquila de la Casa del Mar. Abres las puertas corredizas y entra el jardín, con bugambilias, flores olorosas y el mar asomándose entre los árboles. Afuera, una pérgola da sombra a dos sillas y una mesa, un rincón apacible para dejar correr la tarde.</p>
           <p class="lang es">La alberca y la sala y el comedor al aire libre de la palapa quedan a unos pasos, lo bastante cerca para un chapuzón antes del desayuno o un remojón de medianoche. Tiene baño propio con regadera y buen clóset, y está en planta baja, en el centro de todo.</p>
           <p class="lang en">True to its name, this suite sits in a quiet corner of the Ocean House. Slide open the wide doors and the garden comes in: bougainvillea, fragrant flowers and glimpses of the ocean through the trees. Outside, a pergola shades two chairs and a table, a peaceful spot to while away the afternoon.</p>
           <p class="lang en">The pool and the palapa's open-air living and dining rooms are a few short steps away, close enough for a swim before breakfast or a late-night dip. The suite has its own bathroom with a shower and ample closet space, and it's right on the ground floor, at the centre of it all.</p>
-        </div>
-      </div>
-      <div class="gal gal-2" style="margin-top:24px">
-        <img class="z" src="images/alegria-10.jpg" alt="Afternoon light through the pergola on the Serena terrace" loading="lazy">
-        <img class="z" src="images/alegria-11.jpg" alt="A bright corner of the Ocean House with striped cushions" loading="lazy">
       </div>
     </div>
   </div>
@@ -194,18 +216,21 @@ LAS_SUITES = ("""
         <h3>Ceiba</h3>
         <span class="suite-where"><span class="lang es">Casa de la Selva · el árbol de la vida</span><span class="lang en">Jungle House · the tree of life</span></span>
       </div>
-      <div class="duo duo-wide" style="margin-top:26px">
-        <div class="duo-img"><img class="z" src="images/alegria-19.jpg" alt="The Ceiba Suite in the Jungle House, with shutters opening to the green" loading="lazy"></div>
-        <div>
-          <p class="lang es">Nombrada por el gran árbol de dosel que el México antiguo tuvo por sagrado, Ceiba es el corazón tranquilo y acogedor de la Casa de la Selva. Tiene cama king con dos asientos tejidos a los pies, un escritorio para una hora de lectura o de escritura, y clósets generosos.</p>
+      <div class="car">
+        <div class="car-t">
+      <figure><img class="z" src="images/alegria-19.jpg" alt="The Ceiba Suite in the Jungle House, with shutters opening to the green" loading="lazy"></figure>
+      <figure><img class="z" src="images/alegria-14.jpg" alt="The shared terrace of the Jungle House, surrounded by green" loading="lazy"></figure>
+        </div>
+        <button class="car-b car-p" type="button" aria-label="Anterior">&lsaquo;</button>
+        <button class="car-b car-n" type="button" aria-label="Siguiente">&rsaquo;</button>
+      </div>
+      <div class="car-d"></div>
+      <div class="car-cap"><span class="lang es">Ceiba y la terraza que comparte con la cocina</span><span class="lang en">Ceiba and the terrace it shares with the kitchen</span></div>
+      <div class="suite-txt">
+        <p class="lang es">Nombrada por el gran árbol de dosel que el México antiguo tuvo por sagrado, Ceiba es el corazón tranquilo y acogedor de la Casa de la Selva. Tiene cama king con dos asientos tejidos a los pies, un escritorio para una hora de lectura o de escritura, y clósets generosos.</p>
           <p class="lang es">Una puerta abre a una terraza al filo de la selva, donde la vista es todo verde. La otra abre a la terraza que comparte con la cocina y la sala de la Casa de la Selva, perfecta para desayunar todos juntos.</p>
           <p class="lang en">Named for the great canopy tree held sacred in ancient Mexico, Ceiba is the calm, inviting heart of the Jungle House. It has a king bed with two woven seats at its foot, a desk for a quiet hour of reading or writing, and generous closets.</p>
           <p class="lang en">One door opens to a terrace at the jungle's edge, where the view is all green. The other opens to the terrace shared with the Jungle House kitchen and living room, just right for breakfast together.</p>
-        </div>
-      </div>
-      <div class="gal gal-2" style="margin-top:24px">
-        <img class="z" src="images/alegria-14.jpg" alt="The shared terrace of the Jungle House, surrounded by green" loading="lazy">
-        <img class="z" src="images/alegria-22.jpg" alt="Casa Alegría at sunset, the palapa and pool against an orange sky" loading="lazy">
       </div>
     </div>
 
@@ -214,14 +239,20 @@ LAS_SUITES = ("""
         <h3>Magia</h3>
         <span class="suite-where"><span class="lang es">Casa de la Selva · sobre las copas</span><span class="lang en">Jungle House · above the treetops</span></span>
       </div>
-      <div class="duo duo-wide rev" style="margin-top:26px">
-        <div class="duo-img"><img class="z" src="images/alegria-20.jpg" alt="The Magia Suite, opening onto a wide terrace hanging over the jungle" loading="lazy"></div>
-        <div>
-          <p class="lang es">Abre los postigos altos por la mañana y entenderás de dónde viene el nombre. El cuarto da a una terraza ancha suspendida sobre la selva, con las copas de los árboles rodando cerro abajo y las flores naranjas del tabachincillo encendidas al sol.</p>
+      <div class="car">
+        <div class="car-t">
+      <figure><img class="z" src="images/alegria-20.jpg" alt="The Magia Suite, opening onto a wide terrace hanging over the jungle" loading="lazy"></figure>
+        </div>
+        <button class="car-b car-p" type="button" aria-label="Anterior">&lsaquo;</button>
+        <button class="car-b car-n" type="button" aria-label="Siguiente">&rsaquo;</button>
+      </div>
+      <div class="car-d"></div>
+      <div class="car-cap"><span class="lang es"></span><span class="lang en"></span></div>
+      <div class="suite-txt">
+        <p class="lang es">Abre los postigos altos por la mañana y entenderás de dónde viene el nombre. El cuarto da a una terraza ancha suspendida sobre la selva, con las copas de los árboles rodando cerro abajo y las flores naranjas del tabachincillo encendidas al sol.</p>
           <p class="lang es">Los carpinteros picotean, las chachalacas gritan y el piso blanco toma una luz verde y suave. Adentro hay cama king, escritorio y espacio de sobra para deshacer maletas. De noche, las lámparas tejidas de palma riegan encajes de sombra por los muros mientras la selva arranca su propia banda sonora del otro lado de los mosquiteros.</p>
           <p class="lang en">Fold back the tall shutters in the morning and you'll see where the name comes from. The room opens onto a wide terrace that hangs over the jungle, with treetops rolling down the hillside and the orange blossoms of the tabachincillo glowing in the sun.</p>
           <p class="lang en">Woodpeckers tap, chachalacas call, and the white floor takes on a soft green light. Inside are a king bed, a desk and plenty of room to unpack. At night, lamps woven from palm scatter lacy patterns across the walls while the jungle comes alive with its own soundtrack just beyond the screens.</p>
-        </div>
       </div>
     </div>
 
@@ -333,18 +364,18 @@ CAREYES = ("""
       <p class="lead lang en">Our concierge team can arrange a wide variety of experiences.</p>
     </div>
     <ul class="feats">
-      <li class="lang es"><strong>En el agua.</strong> Paseos en lancha por la costa a las cuevas marinas y la Copa del Sol, avistamiento de ballenas de diciembre a marzo, esnórquel, remo, pesca deportiva y buceo.</li>
-      <li class="lang en"><strong>On the water.</strong> Boat trips along the coast to the sea caves and the Copa del Sol, whale watching from December to March, snorkelling, paddleboarding, sport fishing and scuba diving are all within reach.</li>
-      <li class="lang es"><strong>Tortugas marinas.</strong> Liberación de crías al atardecer con la Fundación Careyes en el santuario de Playa Teopa, de octubre a marzo.</li>
-      <li class="lang en"><strong>Sea turtles.</strong> Sunset hatchling releases with the Careyes Foundation at Playa Teopa's turtle sanctuary, from October to March.</li>
-      <li class="lang es"><strong>En tierra.</strong> Cabalgatas por la selva y por la playa, caminatas guiadas, ciclismo de montaña y tenis. El golf del Four Seasons Resort Tamarindo queda a 40 minutos.</li>
-      <li class="lang en"><strong>On land.</strong> Horseback rides through the jungle and along the beach, guided hikes, mountain biking and tennis. Golf at the Four Seasons Resort Tamarindo is 40 minutes away.</li>
-      <li class="lang es"><strong>Polo.</strong> Partidos en el Careyes Polo Club de noviembre a abril, incluida la Copa Agua Alta en Semana Santa.</li>
-      <li class="lang en"><strong>Polo.</strong> Matches at the Careyes Polo Club from November to April, including the Copa Agua Alta during Easter week.</li>
-      <li class="lang es"><strong>Bienestar.</strong> Masajes, yoga y pilates, en la casa misma.</li>
-      <li class="lang en"><strong>Wellness.</strong> Massages, yoga and Pilates, right at the house.</li>
-      <li class="lang es"><strong>Salir a comer.</strong> Careyes ofrece opciones variadas: el restaurante de Playa Rosa en la playa, Punto Como en el Pueblo, Lilo Beach Club, Malabar junto al campo de polo, Shio Sushi y La Duna en El Careyes, y Casa de Nada en Teopa. En Playa Rosa te cocinan el pescado que pesques.</li>
-      <li class="lang en"><strong>Dining out.</strong> Careyes offers a wide range of options from Playa Rosa's restaurant on the beach, Punto Como in the Pueblo, Lilo Beach Club, Malabar by the polo field, Shio Sushi and La Duna in El Careyes, and Casa de Nada on Teopa. Playa Rosa will cook the fish you catch.</li>
+      <li class="lang es"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M2 20c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M6 11c0-3 2.7-5 6-5s6 2 6 5"/></svg><div><b>En el agua</b>Lancha a las cuevas marinas y la Copa del Sol, ballenas de diciembre a marzo, esnórquel, remo, pesca y buceo.</div></li>
+      <li class="lang en"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M2 20c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M6 11c0-3 2.7-5 6-5s6 2 6 5"/></svg><div><b>On the water</b>Boat trips to the sea caves and the Copa del Sol, whales from December to March, snorkelling, paddleboarding, fishing and diving.</div></li>
+      <li class="lang es"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="13" rx="6" ry="5"/><path d="M12 8v10M7 11l10 4M7 15l10-4"/><path d="M12 5a2 2 0 0 1 0 3M5 17l-2 2M19 17l2 2"/></svg><div><b>Tortugas marinas</b>Liberación de crías al atardecer con la Fundación Careyes en Playa Teopa, de octubre a marzo.</div></li>
+      <li class="lang en"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="13" rx="6" ry="5"/><path d="M12 8v10M7 11l10 4M7 15l10-4"/><path d="M12 5a2 2 0 0 1 0 3M5 17l-2 2M19 17l2 2"/></svg><div><b>Sea turtles</b>Sunset hatchling releases with the Careyes Foundation at Playa Teopa, October to March.</div></li>
+      <li class="lang es"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20c0-5 3-8 7-8h3l3-4 2 2-2 4v6"/><path d="M15 12l-2-5-4-2 1 3-3 1"/></svg><div><b>En tierra</b>Cabalgatas por la selva y la playa, caminatas guiadas, ciclismo de montaña y tenis. Golf a 40 minutos.</div></li>
+      <li class="lang en"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20c0-5 3-8 7-8h3l3-4 2 2-2 4v6"/><path d="M15 12l-2-5-4-2 1 3-3 1"/></svg><div><b>On land</b>Horseback rides through the jungle and along the beach, guided hikes, mountain biking and tennis. Golf 40 minutes away.</div></li>
+      <li class="lang es"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="18" r="2"/><path d="M9 17 19 5"/><path d="M4 21h16"/></svg><div><b>Polo</b>Partidos en el Careyes Polo Club de noviembre a abril, con la Copa Agua Alta en Semana Santa.</div></li>
+      <li class="lang en"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="18" r="2"/><path d="M9 17 19 5"/><path d="M4 21h16"/></svg><div><b>Polo</b>Matches at the Careyes Polo Club from November to April, including the Copa Agua Alta at Easter.</div></li>
+      <li class="lang es"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="2"/><path d="M12 8v6"/><path d="M7 11l10 0M9 20l3-6 3 6"/></svg><div><b>Bienestar</b>Masajes, yoga y pilates, en la casa misma.</div></li>
+      <li class="lang en"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="2"/><path d="M12 8v6"/><path d="M7 11l10 0M9 20l3-6 3 6"/></svg><div><b>Wellness</b>Massages, yoga and Pilates, right at the house.</div></li>
+      <li class="lang es"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M6 7v3a6 6 0 0 0 12 0V7"/><path d="M12 16v5M8 21h8"/></svg><div><b>Salir a comer</b>Playa Rosa en la playa, Punto Como en el Pueblo, Lilo, Malabar, Shio Sushi, La Duna y Casa de Nada. En Playa Rosa te cocinan lo que pesques.</div></li>
+      <li class="lang en"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M6 7v3a6 6 0 0 0 12 0V7"/><path d="M12 16v5M8 21h8"/></svg><div><b>Dining out</b>Playa Rosa on the sand, Punto Como in the Pueblo, Lilo, Malabar, Shio Sushi, La Duna and Casa de Nada. Playa Rosa will cook the fish you catch.</div></li>
     </ul>
   </div>
 </section>
@@ -357,7 +388,7 @@ CAREYES = ("""
         <h2><span class="lang es">Cómo llegar</span><span class="lang en">Getting here</span></h2>
         <p class="lang es">Careyes está sobre la carretera 200, entre Manzanillo y Puerto Vallarta.</p>
         <p class="lang en">Careyes is on Highway 200, between Manzanillo and Puerto Vallarta.</p>
-        <ul class="feats" style="columns:1;margin-top:18px">
+        <ul class="feats feats-1" style="margin-top:18px">
           <li class="lang es"><strong>Manzanillo (ZLO).</strong> Alrededor de hora y media en coche. Es el aeropuerto internacional más cercano.</li>
           <li class="lang en"><strong>Manzanillo (ZLO).</strong> About 1½ hours by car. It's the closest international airport.</li>
           <li class="lang es"><strong>Puerto Vallarta (PVR).</strong> De dos y media a tres horas en coche, con la mayor oferta de vuelos desde Estados Unidos y Canadá.</li>
@@ -371,7 +402,7 @@ CAREYES = ("""
       <div>
         <div class="eyebrow"><span class="lang es">Bueno saber</span><span class="lang en">Good to know</span></div>
         <h2><span class="lang es">Antes de venir</span><span class="lang en">Before you come</span></h2>
-        <ul class="feats" style="columns:1">
+        <ul class="feats feats-1">
           <li class="lang es">Casa Alegría aloja hasta 8 adultos en cuatro suites, cada una con cama king.</li>
           <li class="lang en">Casa Alegría sleeps up to 8 adult guests in four suites, each with a king bed.</li>
           <li class="lang es"><strong>Escaleras.</strong> A la suite Maya se sube por 16 escalones y a la Casa de la Selva se baja por 17. La suite Serena, la cocina y la sala principales, la alberca y la palapa están todas a nivel de piso, con unos pocos escalones entre ellas.</li>

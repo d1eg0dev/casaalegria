@@ -147,3 +147,57 @@
   // Volver a pintar cuando cambie el idioma.
   new MutationObserver(pinta).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
+
+/* ── Carrusel ──
+   Sin librería: scroll-snap hace el trabajo y el teclado y el dedo
+   funcionan solos. Las flechas y los puntos son encima de eso. */
+(function () {
+  'use strict';
+  document.querySelectorAll('.car').forEach(function (car) {
+    var pista = car.querySelector('.car-t');
+    if (!pista) return;
+    var fotos = [].slice.call(pista.children);
+    if (fotos.length < 2) {
+      car.querySelectorAll('.car-b,.car-d').forEach(function (e) { e.remove(); });
+      return;
+    }
+
+    var prev = car.querySelector('.car-p'),
+        next = car.querySelector('.car-n'),
+        dots = car.querySelector('.car-d');
+
+    if (dots) {
+      fotos.forEach(function (_, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', 'Foto ' + (i + 1));
+        b.addEventListener('click', function () { ir(i); });
+        dots.appendChild(b);
+      });
+    }
+
+    function indice() {
+      return Math.round(pista.scrollLeft / pista.clientWidth);
+    }
+    function ir(i) {
+      pista.scrollTo({ left: i * pista.clientWidth, behavior: 'smooth' });
+    }
+    function pinta() {
+      var i = indice();
+      if (prev) prev.disabled = i <= 0;
+      if (next) next.disabled = i >= fotos.length - 1;
+      if (dots) [].slice.call(dots.children).forEach(function (b, n) {
+        b.classList.toggle('on', n === i);
+      });
+    }
+
+    if (prev) prev.addEventListener('click', function () { ir(indice() - 1); });
+    if (next) next.addEventListener('click', function () { ir(indice() + 1); });
+    pista.addEventListener('scroll', function () {
+      clearTimeout(pista._t);
+      pista._t = setTimeout(pinta, 90);
+    }, { passive: true });
+    window.addEventListener('resize', pinta);
+    pinta();
+  });
+})();
