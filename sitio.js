@@ -98,3 +98,52 @@
   var yr = document.getElementById('yr');
   if (yr) yr.textContent = new Date().getFullYear();
 })();
+
+/* ── Tarifas ──
+   Se leen de data/tarifas.json en vez de ir escritas en el HTML, para que
+   el dueño las cambie desde el CMS sin tocar ninguna página. Si el archivo
+   no está o una temporada no tiene precio, se muestra "a consultar" en vez
+   de un hueco o un cero. */
+(function () {
+  'use strict';
+  var cont = document.getElementById('tarifas');
+  if (!cont) return;
+
+  function esEs() { return document.documentElement.lang === 'es'; }
+
+  fetch('data/tarifas.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (d) {
+      var moneda = d.moneda || 'USD';
+      var filas = (d.temporadas || []).map(function (t) {
+        var precio = (t.noche === null || t.noche === undefined || t.noche === '')
+          ? '<span class="t-v" data-es="A consultar" data-en="On request"></span>'
+          : '<span class="t-v">' + moneda.replace('USD', '$').replace('MXN', '$') +
+            Number(t.noche).toLocaleString('en-US') + '</span>';
+        var minimo = (t.min_noches)
+          ? '<div class="t-m" data-es="Mínimo ' + t.min_noches + ' noches" data-en="' + t.min_noches + '-night minimum"></div>'
+          : '<div class="t-m">' + moneda + '</div>';
+        return '<div class="tarifa">' +
+          '<div><div class="t-n" data-es="' + (t.es || '') + '" data-en="' + (t.en || '') + '"></div>' +
+          '<div class="t-c" data-es="' + (t.cuando_es || '') + '" data-en="' + (t.cuando_en || '') + '"></div></div>' +
+          '<div class="t-p">' + precio + minimo + '</div></div>';
+      }).join('');
+      cont.innerHTML = filas;
+      var nota = document.getElementById('tarifas-nota');
+      if (nota) { nota.dataset.es = d.nota_es || ''; nota.dataset.en = d.nota_en || ''; }
+      pinta();
+    })
+    .catch(function () {
+      cont.innerHTML = '<div class="tarifa"><div class="t-n" data-es="Tarifas a consultar" data-en="Rates on request"></div></div>';
+      pinta();
+    });
+
+  function pinta() {
+    var k = esEs() ? 'es' : 'en';
+    document.querySelectorAll('#tarifas [data-es],#tarifas-nota[data-es]').forEach(function (el) {
+      el.textContent = el.dataset[k] || '';
+    });
+  }
+  // Volver a pintar cuando cambie el idioma.
+  new MutationObserver(pinta).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+})();

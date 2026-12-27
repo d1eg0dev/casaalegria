@@ -1,0 +1,75 @@
+# Pages CMS · Casa Alegría
+#
+# Esto es lo que el dueño ve al entrar a pagescms.org: formularios, no código.
+# Entra por invitación de correo y no necesita saber que existe GitHub.
+#
+# Lo que puede tocar: las tarifas de cada temporada y las fotos.
+# Lo que NO puede tocar: la estructura, el diseño y los textos de las páginas.
+# Eso es a propósito: así no puede romper el sitio.
+
+media:
+  - name: fotos
+    label: Fotos de la casa
+    input: images
+    output: /images
+    extensions: [jpg, jpeg, png, webp]
+    categories: [image]
+
+content:
+  - name: tarifas
+    label: Tarifas por temporada
+    path: data/tarifas.json
+    type: file
+    format: json
+    fields:
+      - name: moneda
+        label: Moneda
+        type: select
+        default: USD
+        options:
+          values: [USD, MXN]
+        description: En qué moneda se muestran las tarifas.
+
+      - name: temporadas
+        label: Temporadas
+        type: object
+        list: true
+        description: Arrastra para reordenar. El orden aquí es el orden en el sitio.
+        fields:
+          - name: id
+            label: Clave interna
+            type: string
+            description: No se muestra en el sitio. Déjala como está.
+          - name: es
+            label: Nombre (español)
+            type: string
+          - name: en
+            label: Nombre (inglés)
+            type: string
+          - name: cuando_es
+            label: Fechas (español)
+            type: string
+            description: Por ejemplo, Navidad, Año Nuevo y Semana Santa.
+          - name: cuando_en
+            label: Fechas (inglés)
+            type: string
+          - name: noche
+            label: Precio por noche
+            type: number
+            description: Sólo el número, sin signo de pesos ni comas. Déjalo vacío para que el sitio diga “a consultar”.
+          - name: min_noches
+            label: Mínimo de noches
+            type: number
+
+      - name: nota_es
+        label: Nota al pie (español)
+        type: text
+      - name: nota_en
+        label: Nota al pie (inglés)
+        type: text
+
+  - name: galeria
+    label: Galería de fotos
+    path: images
+    type: media
+    description: Arrastra fotos aquí. Se optimizan solas al subirlas, así que no te preocupes por el tamaño.

@@ -1,0 +1,52 @@
+name: Optimizar imágenes y reconstruir
+
+# Cuando el dueño sube fotos desde el CMS llegan como salieron de la cámara:
+# 8, 20 o 40 MB. Esto las baja a la convención del estudio (2500 px, q82,
+# progresivas, sRGB) y vuelve a armar las páginas si cambiaron los datos.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'images/**'
+      - 'data/**'
+      - 'tools/**'
+  workflow_dispatch:
+
+concurrency:
+  group: imagenes-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  optimizar:
+    # No reaccionar a los commits del propio bot: si no, se cicla.
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar Pillow
+        run: pip install --quiet Pillow
+
+      - name: Optimizar las imágenes que lo necesiten
+        run: python3 tools/optimiza_imagenes.py
+
+      - name: Reconstruir las páginas interiores
+        run: python3 tools/construye.py
+
+      - name: Guardar los cambios, si los hubo
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name  "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Optimizar imágenes y reconstruir páginas [skip ci]"
+            git push
+          else
+            echo "Nada que hacer."
+          fi
