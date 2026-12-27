@@ -1,4 +1,7 @@
 /* Casa Alegría · encabezado, menú, idioma y lightbox */
+/* Marca el documento para que el CSS pueda ocultar lo que va a animarse.
+   Si este archivo no carga, nada queda escondido. */
+document.documentElement.classList.add('js');
 (function () {
   'use strict';
 

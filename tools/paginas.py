@@ -164,7 +164,6 @@ LAS_SUITES = ("""
         <div class="car-t">
       <figure><img class="z" src="images/alegria-13.jpg" alt="The Maya Suite, the primary suite on the top floor of the Ocean House" loading="lazy"></figure>
       <figure><img class="z" src="images/alegria-12.jpg" alt="The terrace of the Maya Suite, under a pergola with a view to the Pacific" loading="lazy"></figure>
-      <figure><img class="z" src="images/alegria-21.jpg" alt="Morning light on the Maya terrace, with the jungle close by" loading="lazy"></figure>
         </div>
         <button class="car-b car-p" type="button" aria-label="Anterior">&lsaquo;</button>
         <button class="car-b car-n" type="button" aria-label="Siguiente">&rsaquo;</button>
@@ -220,6 +219,7 @@ LAS_SUITES = ("""
         <div class="car-t">
       <figure><img class="z" src="images/alegria-19.jpg" alt="The Ceiba Suite in the Jungle House, with shutters opening to the green" loading="lazy"></figure>
       <figure><img class="z" src="images/alegria-14.jpg" alt="The shared terrace of the Jungle House, surrounded by green" loading="lazy"></figure>
+      <figure><img class="z" src="images/alegria-21.jpg" alt="Morning light on the Ceiba terrace, at the jungle's edge" loading="lazy"></figure>
         </div>
         <button class="car-b car-p" type="button" aria-label="Anterior">&lsaquo;</button>
         <button class="car-b car-n" type="button" aria-label="Siguiente">&rsaquo;</button>
