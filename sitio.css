@@ -104,7 +104,7 @@ html[lang=es] .lang.es,html[lang=en] .lang.en{display:revert!important}
 /* ── Rejilla ── */
 .wrap{width:min(1180px,92vw);margin:0 auto}
 .wrap-n{width:min(760px,92vw);margin:0 auto}
-section{padding:clamp(88px,11.5vw,180px) 0}
+section{padding:clamp(56px,6.4vw,104px) 0}
 .eyebrow{font-size:10.5px;font-weight:500;letter-spacing:.35em;text-transform:uppercase;color:var(--sol);margin-bottom:22px}
 /* REGLA: el serif es SOLO para titulos de prosa (h1, h2, h3). Todo lo
    demas (cuerpo, etiquetas, nav, botones, cifras) va en DM Sans. Sin
@@ -196,7 +196,7 @@ p+p{margin-top:21px}
 /* Va dentro de .wrap (1180 px). Si mide más, se desborda hacia un lado y
    se ve descentrada: por eso se escapa del contenedor de forma simétrica
    con márgenes negativos iguales, no con un ancho mayor. */
-.g-big{margin:clamp(48px,7vw,96px) auto;width:100%}
+.g-big{margin:clamp(30px,3.6vw,56px) auto;width:100%}
 /* Se escapa del contenedor con margenes negativos iguales, no con
    transform: la animacion de entrada tambien usa transform y lo pisaba,
    lo que mandaba la foto de lado. */
@@ -207,7 +207,7 @@ p+p{margin-top:21px}
 figure figcaption{margin-top:12px;font-size:12px;letter-spacing:.1em;color:var(--ink2)}
 
 /* ── Suites ── */
-.suite{padding:clamp(48px,6vw,86px) 0;border-bottom:1px solid var(--line)}
+.suite{padding:clamp(38px,4.4vw,66px) 0;border-bottom:1px solid var(--line)}
 .suite:last-child{border-bottom:0}
 .suite-h{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:8px}
 .suite-h h3{margin-bottom:0}
@@ -225,8 +225,8 @@ figure figcaption{margin-top:12px;font-size:12px;letter-spacing:.1em;color:var(-
 .wa{display:inline-flex;align-items:center;gap:10px}
 
 /* ── Pie ── */
-footer{background:var(--chukum2);border-top:1px solid var(--line);padding:80px 0 30px}
-.fgrid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:50px;margin-bottom:58px}
+footer{background:var(--chukum2);border-top:1px solid var(--line);padding:64px 0 28px}
+.fgrid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:46px;margin-bottom:44px}
 .fw{font-family:var(--serif);text-transform:uppercase;font-size:18px;letter-spacing:.3em;text-indent:.3em;margin-bottom:12px}
 .fbrand p{font-size:12.5px;color:var(--ink2);max-width:300px}
 footer h5{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink);margin-bottom:18px}
@@ -314,7 +314,7 @@ img.z{cursor:zoom-in}
    destino, los puntos entrando con rebote y anillos que laten en Careyes.
    La silueta es la de Escobedo, reproyectada: Careyes cae donde le toca,
    con 1.3 px de error contra las ciudades de referencia. */
-.mapbox{border:1px solid var(--line);padding:clamp(20px,3vw,34px);background:var(--card);width:min(880px,100%);margin:34px auto 0}
+.mapbox{border:1px solid var(--line);padding:clamp(16px,2.2vw,26px);background:var(--card);width:min(880px,100%);margin:26px auto 0}
 .mapbox svg{width:100%;height:auto;display:block}
 .mapbox figcaption{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);text-align:center;margin-top:18px}
 
@@ -407,14 +407,20 @@ html[lang=en] .feats li.lang.en{display:flex!important}
 /* ── Cómo llegar: las tres vías, en tarjetas ──
    Antes eran dos columnas desiguales que mezclaban aeropuertos con avisos
    de la casa. Ahora cada cosa tiene su bloque. */
-.vias{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.6vw,34px);margin-top:clamp(40px,5vw,64px)}
+.vias{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.2vw,28px);margin-top:clamp(30px,3.4vw,46px)}
 .via{background:var(--card);border:1px solid var(--line);padding:clamp(24px,2.6vw,32px)}
 .via svg{width:26px;height:26px;stroke:var(--ink2);stroke-width:1.15;fill:none;stroke-linecap:round;stroke-linejoin:round;margin-bottom:18px;opacity:.9}
 .via-t{font-family:var(--serif);font-size:25px;font-weight:300;letter-spacing:.015em;line-height:1.2}
 .via-s{font-size:10.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--coral);margin:9px 0 14px}
 .via p{font-size:14px;color:var(--ink2);line-height:1.75;margin:0}
-.via-nota{width:min(680px,100%);margin:clamp(30px,4vw,44px) auto 0;text-align:center;font-size:14px;color:var(--ink2)}
+.via-nota{width:min(680px,100%);margin:clamp(22px,2.6vw,34px) auto 0;text-align:center;font-size:14px;color:var(--ink2)}
 @media(max-width:860px){.vias{grid-template-columns:1fr}}
 /* El título de la tarjeta lleva spans bilingües: que no se partan en dos líneas. */
 .via-t .lang{display:none}
 html[lang=es] .via-t .lang.es,html[lang=en] .via-t .lang.en{display:inline!important}
+
+/* Cuando una foto grande va justo después de una sección, el padding de la
+   sección y el margen de la foto se suman y abren un hueco enorme. Se
+   colapsa el de arriba y queda un solo respiro. */
+section + .wrap > .g-big{margin-top:0}
+.wrap + section{padding-top:clamp(44px,5vw,78px)}
