@@ -1,0 +1,427 @@
+# -*- coding: utf-8 -*-
+"""Contenido de las páginas interiores, en los dos idiomas.
+
+El inglés viene del documento del cliente (Copy v5.2). El español no es
+traducción: está reescrito para que suene natural en México. Cuando una
+frase no tiene equivalente (por ejemplo "Alegría means joy"), se cambia
+la idea en vez de traducirla.
+"""
+
+LA_CASA = ("""
+<section>
+  <div class="wrap-n" style="text-align:center">
+    <div class="eyebrow"><span class="lang es">Dos casas</span><span class="lang en">Two houses</span></div>
+    <h2><span class="lang es">Dos casas, un solo refugio</span><span class="lang en">Two houses, one retreat</span></h2>
+    <p class="lead lang es">En la propiedad hay dos casas independientes, la Casa del Mar y la Casa de la Selva, cada una con dos suites, sala y cocina. Así, familias y grupos de amigos pasan el día juntos, jugando en la alberca y echados en la palapa, y conservan un lugar tranquilo que es suyo.</p>
+    <p class="lead lang en">There are two separate houses on the property, the Ocean House and the Jungle House, each with two suites, a living room and a kitchen, so families and groups of friends can spend the day together playing in the pool and lounging in the expansive open-air palapa while still having a quiet place of their own.</p>
+  </div>
+</section>
+
+<div class="wrap"><figure class="g-big"><img class="z" src="images/alegria-02.jpg" alt="The pool and palapa at Casa Alegría seen from the garden steps" loading="lazy"></figure></div>
+
+<section class="band">
+  <div class="wrap-n">
+    <div style="text-align:center">
+      <div class="eyebrow"><span class="lang es">Origen</span><span class="lang en">Origin</span></div>
+      <h2><span class="lang es">La historia de la casa</span><span class="lang en">The story of the house</span></h2>
+    </div>
+    <div class="lang es">
+      <p>Casa Alegría la diseñó Álvaro Chavarín Colima, arquitecto que lleva décadas en la comunidad de Careyes y que aprendió del propio Gianfranco Brignone. Trabajó de cerca con Mark, dueño de la casa junto con su esposa Maya, y cuyo padre fue un arquitecto reconocido en Estados Unidos. Buscaban una lectura moderna de la arquitectura audaz y distintiva de Careyes, con la soltura y el acabado de un hotel boutique. Joseph Chavherz, primo de Álvaro, fue quien la construyó, de modo que la casa fue un asunto de familia desde el primer boceto hasta el último detalle.</p>
+      <p>Mandan los materiales naturales de la región. Los muros exteriores van acabados en chukum, una pasta tradicional mexicana hecha con resina del árbol del mismo nombre, aplicada a mano para que se mantenga suave, fresca y de tono cálido bajo la luz del trópico. Pérgolas de rama natural rayan de sombra las terrazas. Troncos enteros envueltos en matapalo sostienen el techo de palma de la palapa, y sentarse debajo se siente como descansar a la sombra de la selva misma.</p>
+      <p>Los interiores son de Filipe Lencastre, que trabajó con los hoteles Aman y con Cuixmala antes de hacer de la Costalegre su casa: muros blancos, lámparas tejidas de palma, madera tallada y textiles mexicanos de colores fuertes. Todo tranquilo y luminoso, con estallidos de color por todas partes.</p>
+      <p>Los jardines son de Diego Quiñones, vecino de Careyes de toda la vida que aprendió el oficio con Gianfranco. Palmas Bismarck plateadas y cactus enmarcan las vistas, heliconias y bastón del emperador encienden las terrazas, y bugambilias, plumerias y bromelias derraman color a lo largo de los caminos. Las hierbas para la cocina de Chalyn crecen a unos pasos de la mesa y, se mire a donde se mire, la selva parece meterse en la casa.</p>
+      <p>Cuando las casas quedaron terminadas, Maya le puso el nombre. Imaginó una casa que diera pura alegría a quien se quedara en ella, y así se quedó: Casa Alegría.</p>
+    </div>
+    <div class="lang en">
+      <p>Casa Alegría was designed by Alvaro Chavarin Colima, an architect who has been part of the Careyes community for decades and learned from Gianfranco Brignone himself. He worked closely with Mark, who owns the house with his wife, Maya, and whose father was a prominent U.S. architect. Their aim was a modern interpretation of Careyes' bold, distinctive architecture, with the ease and polish of a boutique hotel. Alvaro's cousin, Joseph Chavherz, built it, making the house a family affair from the first sketch to the last detail.</p>
+      <p>Natural, native materials lead the way. The exterior walls are finished in chukum, a traditional Mexican plaster made with resin from the chukum tree, applied by hand so it stays soft, cool and warm-toned in the tropical light. Pergolas constructed of natural branches throw striped shade across the terraces. Whole tree trunks wrapped in strangler vines hold up the palapa's thatched roof, and sitting beneath it feels like resting in the shade of the jungle itself.</p>
+      <p>The interiors are by Filipe Lencastre, who worked with Aman resorts and Cuixmala before making Costalegre his home: white walls, woven palm lamps, carved wood and bold Mexican textiles, calm and bright with bursts of color throughout.</p>
+      <p>The gardens are by Diego Quiñones, a long-time Careyes resident who learned his craft from Gianfranco. Silver Bismarck palms and cacti frame the views, heliconias and red ginger brighten the terraces, and bougainvillea, plumeria and bromeliads spill color along the paths. Herbs for Chalyn's kitchen grow just steps from the table, and everywhere you look, the jungle seems to reach right into the house.</p>
+      <p>Once the houses were finished, Maya gave the place its name. She imagined a house that would bring pure joy to everyone who stayed, and so it became Casa Alegría.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:46px">
+      <div class="eyebrow"><span class="lang es">Espacios</span><span class="lang en">Living spaces</span></div>
+      <h2><span class="lang es">La Casa del Mar</span><span class="lang en">The Ocean House</span></h2>
+    </div>
+    <div class="duo duo-wide">
+      <div class="duo-img"><img class="z" src="images/alegria-07.jpg" alt="The Ocean House living room, with soaring ceilings and tall windows opening to the jungle" loading="lazy"></div>
+      <div>
+        <p class="lang es">La sala de la planta baja está hecha para una partida de backgammon, una tocada en familia o una tarde perezosa con una novela: techos altísimos, ventanales que abren a la selva y un sofá blanco y hondo lleno de cojines mexicanos de colores. Unos escalones arriba, la cocina principal es el dominio de Chalyn, con isla y bancos para quien quiera mirar, probar y platicar.</p>
+        <p class="lang es">Afuera, una mesa larga bajo una pérgola monta el escenario de desayunos y comidas sin prisa. Queda entre la terraza de la suite Serena y un fogón hundido para las noches raras en que refresca.</p>
+        <p class="lang en">The living room on the ground floor is made for a game of backgammon, a jam session with the family, or a lazy afternoon with a novel, with soaring ceilings, tall windows that open to the jungle, and a deep white sofa piled with brightly colored Mexican pillows. A few steps up, the main kitchen is Chalyn's domain, with an island and bar stools for anyone who wants to watch, taste and talk.</p>
+        <p class="lang en">Outside, a long dining table under a pergola sets the stage for leisurely breakfasts and lunches. It sits between the Serena terrace and a sunken fire pit lounge for gathering on rare cool evenings.</p>
+      </div>
+    </div>
+    <div class="gal gal-2" style="margin-top:28px">
+      <img class="z" src="images/alegria-06.jpg" alt="The main kitchen of the Ocean House, with an island and bar stools" loading="lazy">
+      <img class="z" src="images/alegria-08.jpg" alt="The sunken fire pit lounge under a branch pergola at Casa Alegría" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:46px">
+      <div class="eyebrow"><span class="lang es">Espacios</span><span class="lang en">Living spaces</span></div>
+      <h2><span class="lang es">La Casa de la Selva</span><span class="lang en">The Jungle House</span></h2>
+    </div>
+    <div class="duo duo-wide rev">
+      <div class="duo-img"><img class="z" src="images/alegria-16.jpg" alt="The Jungle House living room, with hand-painted stripes in the colors of Mexican textiles" loading="lazy"></div>
+      <div>
+        <p class="lang es">La Casa de la Selva tiene su propia sala y una cocina completamente equipada, así que puede funcionar como una casa aparte. Unas rayas pintadas a mano en los colores de los textiles mexicanos le dan vida a la sala y enmarcan un sofá blanco mullido, sillas tejidas y mesas de cobre martillado sobre un tapete natural.</p>
+        <p class="lang es">En la cocina, una isla de piedra con bancos rojos, amarillos, azules y verdes es donde todos acaban, para platicar o para el antojo de la madrugada. Unas puertas anchas se pliegan y abren a una terraza con mesa y cuatro sillas bajo una pérgola, de modo que la sala y la cocina se derraman hacia la selva.</p>
+        <p class="lang en">The Jungle House has its own living room and fully equipped kitchen, so it can run as a home of its own. Hand-painted stripes in the colors of Mexican textiles make the living room feel vibrant while framing a plush white sofa, woven chairs, and hammered copper tables on an inviting natural rug.</p>
+        <p class="lang en">In the kitchen, a stone island with bright red, yellow, blue and green stools is where everyone ends up, for a chat or a late-night snack. Wide doors fold open to a terrace with a table and four chairs under a pergola, so the living room and kitchen spill out into the jungle.</p>
+      </div>
+    </div>
+    <div class="gal gal-2" style="margin-top:28px">
+      <img class="z" src="images/alegria-15.jpg" alt="The Jungle House kitchen, with a stone island and brightly colored stools" loading="lazy">
+      <img class="z" src="images/alegria-17.jpg" alt="The Jungle House living room and kitchen opening onto the terrace" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="duo duo-wide">
+      <div class="duo-img"><img class="z" src="images/alegria-01.jpg" alt="The 40-metre saltwater infinity pool winding through Casa Alegría" loading="lazy"></div>
+      <div>
+        <div class="eyebrow"><span class="lang es">La alberca</span><span class="lang en">The pool</span></div>
+        <h2><span class="lang es">Cuarenta metros de agua salada</span><span class="lang en">Forty metres of saltwater</span></h2>
+        <p class="lang es">La alberca infinita serpentea por el centro de la propiedad como un lago con su propia orilla, y su borde parece derramarse sobre las copas de los árboles. Puedes nadar despacio con la selva y el mar a la vista, flotar bajo el cielo abierto o estirarte en un camastro con el ruido del agua y el parloteo de la selva de fondo.</p>
+        <p class="lang es">El agua salada es suave con la piel y con los ojos.</p>
+        <p class="lang es">Al anochecer se encienden las luces sumergidas y el agua brilla turquesa en la última luz. Es el momento en que todos regresan a la palapa para las copas del atardecer y, más tarde, el baile.</p>
+        <p class="lang en">A 40-metre saltwater infinity pool winds through the centre of the property like a lake with its own shoreline, its edge seeming to spill into the treetops. Swim slow laps with the jungle and ocean in view, float under the open sky, or stretch out on a lounger to the sound of cascading water and the chatter of the jungle.</p>
+        <p class="lang en">The saltwater is soft on skin and eyes.</p>
+        <p class="lang en">At dusk, the underwater lights come on and the water glows turquoise in the fading light. It's the moment everyone drifts back to the palapa for sunset drinks, and later, dancing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><figure class="g-big"><img class="z" src="images/alegria-23.jpg" alt="The pool at Casa Alegría glowing turquoise at dusk" loading="lazy"></figure></div>
+
+<section class="band">
+  <div class="wrap">
+    <div class="duo duo-wide rev">
+      <div class="duo-img"><img class="z" src="images/alegria-04.jpg" alt="The open-air palapa at Casa Alegría, with deep sofas looking over the pool" loading="lazy"></div>
+      <div>
+        <div class="eyebrow"><span class="lang es">La palapa</span><span class="lang en">The palapa</span></div>
+        <h2><span class="lang es">Donde pasa la vida</span><span class="lang en">Where life happens</span></h2>
+        <p class="lang es">Junto a la alberca, una gran palapa de techo de palma alberga la sala y el comedor principales, los dos al aire libre.</p>
+        <p class="lang es">Bajo su techo alto de palma tejida el aire se mantiene fresco y en sombra incluso a mediodía, y la brisa entra libre por los costados. Los sofás hondos empotrados miran a la alberca y cañón abajo hacia el Pacífico, y en la mesa caben catorce personas sin apreturas.</p>
+        <p class="lang es">La vida en Casa Alegría pasa por la palapa, del primer café en el camastro al último brindis de la noche.</p>
+        <p class="lang en">Next to the pool, a large thatched-roof palapa holds the main open-air living and dining rooms.</p>
+        <p class="lang en">Beneath its high roof of woven palm, the air stays shaded and cool even at midday, and the breeze moves freely through the openings in its sides. Deep built-in sofas look out over the pool and down the canyon to the Pacific, and the dining table seats fourteen comfortably.</p>
+        <p class="lang en">Life at Casa Alegría flows through the palapa, from the first coffee on the daybed to the last toast of the night.</p>
+      </div>
+    </div>
+  </div>
+</section>
+""")
+
+LAS_SUITES = ("""
+<section>
+  <div class="wrap-n" style="text-align:center">
+    <div class="eyebrow"><span class="lang es">Cuatro suites</span><span class="lang en">Four suites</span></div>
+    <h2><span class="lang es">Maya, Serena, Ceiba y Magia</span><span class="lang en">Maya, Serena, Ceiba and Magia</span></h2>
+    <p class="lead lang es">Cada suite tiene cama king con sábanas de lino, aire acondicionado, ventilador de techo, ventanas con postigos y mosquiteros, y secadora de pelo en el baño. En cada baño hay jabón líquido, shampoo, acondicionador y crema para manos, y toallas de playa de sobra.</p>
+    <p class="lead lang en">Every suite has a king bed dressed in linen sheets, air conditioning, a ceiling fan, windows with shutters and screens, and a hair dryer in the bathroom. Body wash, shampoo, conditioner and hand lotion are provided in each bathroom, and beach towels are plentiful.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-bottom:0">
+  <div class="wrap">
+    <div style="text-align:center">
+      <div class="eyebrow"><span class="lang es">Casa del Mar</span><span class="lang en">The Ocean House</span></div>
+    </div>
+
+    <div class="suite">
+      <div class="suite-h">
+        <h3>Maya</h3>
+        <span class="suite-where"><span class="lang es">Casa del Mar · planta alta</span><span class="lang en">Ocean House · upper floor</span></span>
+      </div>
+      <div class="duo duo-wide" style="margin-top:26px">
+        <div class="duo-img"><img class="z" src="images/alegria-13.jpg" alt="The Maya Suite, the primary suite on the top floor of the Ocean House" loading="lazy"></div>
+        <div>
+          <p class="lang es">La suite principal lleva el nombre de Maya y ocupa todo el piso alto de la Casa del Mar. Un ventanal enmarca el Pacífico por encima de la copa de los árboles, así que despiertas con la calma del mar y puedes ver el atardecer desde la cama. La vista sigue hasta el baño, donde puedes meterte a la tina mientras el cielo se pone naranja y rosa.</p>
+          <p class="lang es">Dos lavabos miran a la selva y un vestidor amplio resuelve lo que haga falta. Afuera, en la terraza, un camastro bajo una pérgola y dos sillas son el lugar para el café de la mañana, una copa al caer el sol o la última bebida bajo las estrellas.</p>
+          <p class="lang en">The primary suite is named for Maya and takes up the entire top floor of the Ocean House. A picture window frames the Pacific above the jungle canopy, so you wake to the tranquility of the ocean and can enjoy the sunset from the comfort of your bed. The view carries into the bathroom, where you can soak in the tub as the sky turns orange and pink.</p>
+          <p class="lang en">Two sinks face the jungle, and a large walk-in closet accommodates your every need. Outside on the terrace, a daybed under a pergola and two chairs are perfect for your morning coffee, drinks as the sun is setting, or a nightcap under the stars.</p>
+        </div>
+      </div>
+      <div class="gal gal-2" style="margin-top:24px">
+        <img class="z" src="images/alegria-12.jpg" alt="The terrace of the Maya Suite, under a pergola with a view to the Pacific" loading="lazy">
+        <img class="z" src="images/alegria-21.jpg" alt="Morning light on the terrace at Casa Alegría, with the jungle close by" loading="lazy">
+      </div>
+    </div>
+
+    <div class="suite">
+      <div class="suite-h">
+        <h3>Serena</h3>
+        <span class="suite-where"><span class="lang es">Casa del Mar · planta baja</span><span class="lang en">Ocean House · ground floor</span></span>
+      </div>
+      <div class="duo duo-wide rev" style="margin-top:26px">
+        <div class="duo-img"><img class="z" src="images/alegria-09.jpg" alt="The Serena Suite terrace, shaded by a pergola and opening to the garden" loading="lazy"></div>
+        <div>
+          <p class="lang es">Hace honor a su nombre: está en una esquina tranquila de la Casa del Mar. Abres las puertas corredizas y entra el jardín, con bugambilias, flores olorosas y el mar asomándose entre los árboles. Afuera, una pérgola da sombra a dos sillas y una mesa, un rincón apacible para dejar correr la tarde.</p>
+          <p class="lang es">La alberca y la sala y el comedor al aire libre de la palapa quedan a unos pasos, lo bastante cerca para un chapuzón antes del desayuno o un remojón de medianoche. Tiene baño propio con regadera y buen clóset, y está en planta baja, en el centro de todo.</p>
+          <p class="lang en">True to its name, this suite sits in a quiet corner of the Ocean House. Slide open the wide doors and the garden comes in: bougainvillea, fragrant flowers and glimpses of the ocean through the trees. Outside, a pergola shades two chairs and a table, a peaceful spot to while away the afternoon.</p>
+          <p class="lang en">The pool and the palapa's open-air living and dining rooms are a few short steps away, close enough for a swim before breakfast or a late-night dip. The suite has its own bathroom with a shower and ample closet space, and it's right on the ground floor, at the centre of it all.</p>
+        </div>
+      </div>
+      <div class="gal gal-2" style="margin-top:24px">
+        <img class="z" src="images/alegria-10.jpg" alt="Afternoon light through the pergola on the Serena terrace" loading="lazy">
+        <img class="z" src="images/alegria-11.jpg" alt="A bright corner of the Ocean House with striped cushions" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div style="text-align:center">
+      <div class="eyebrow"><span class="lang es">Casa de la Selva</span><span class="lang en">The Jungle House</span></div>
+    </div>
+
+    <div class="suite">
+      <div class="suite-h">
+        <h3>Ceiba</h3>
+        <span class="suite-where"><span class="lang es">Casa de la Selva · el árbol de la vida</span><span class="lang en">Jungle House · the tree of life</span></span>
+      </div>
+      <div class="duo duo-wide" style="margin-top:26px">
+        <div class="duo-img"><img class="z" src="images/alegria-19.jpg" alt="The Ceiba Suite in the Jungle House, with shutters opening to the green" loading="lazy"></div>
+        <div>
+          <p class="lang es">Nombrada por el gran árbol de dosel que el México antiguo tuvo por sagrado, Ceiba es el corazón tranquilo y acogedor de la Casa de la Selva. Tiene cama king con dos asientos tejidos a los pies, un escritorio para una hora de lectura o de escritura, y clósets generosos.</p>
+          <p class="lang es">Una puerta abre a una terraza al filo de la selva, donde la vista es todo verde. La otra abre a la terraza que comparte con la cocina y la sala de la Casa de la Selva, perfecta para desayunar todos juntos.</p>
+          <p class="lang en">Named for the great canopy tree held sacred in ancient Mexico, Ceiba is the calm, inviting heart of the Jungle House. It has a king bed with two woven seats at its foot, a desk for a quiet hour of reading or writing, and generous closets.</p>
+          <p class="lang en">One door opens to a terrace at the jungle's edge, where the view is all green. The other opens to the terrace shared with the Jungle House kitchen and living room, just right for breakfast together.</p>
+        </div>
+      </div>
+      <div class="gal gal-2" style="margin-top:24px">
+        <img class="z" src="images/alegria-14.jpg" alt="The shared terrace of the Jungle House, surrounded by green" loading="lazy">
+        <img class="z" src="images/alegria-22.jpg" alt="Casa Alegría at sunset, the palapa and pool against an orange sky" loading="lazy">
+      </div>
+    </div>
+
+    <div class="suite">
+      <div class="suite-h">
+        <h3>Magia</h3>
+        <span class="suite-where"><span class="lang es">Casa de la Selva · sobre las copas</span><span class="lang en">Jungle House · above the treetops</span></span>
+      </div>
+      <div class="duo duo-wide rev" style="margin-top:26px">
+        <div class="duo-img"><img class="z" src="images/alegria-20.jpg" alt="The Magia Suite, opening onto a wide terrace hanging over the jungle" loading="lazy"></div>
+        <div>
+          <p class="lang es">Abre los postigos altos por la mañana y entenderás de dónde viene el nombre. El cuarto da a una terraza ancha suspendida sobre la selva, con las copas de los árboles rodando cerro abajo y las flores naranjas del tabachincillo encendidas al sol.</p>
+          <p class="lang es">Los carpinteros picotean, las chachalacas gritan y el piso blanco toma una luz verde y suave. Adentro hay cama king, escritorio y espacio de sobra para deshacer maletas. De noche, las lámparas tejidas de palma riegan encajes de sombra por los muros mientras la selva arranca su propia banda sonora del otro lado de los mosquiteros.</p>
+          <p class="lang en">Fold back the tall shutters in the morning and you'll see where the name comes from. The room opens onto a wide terrace that hangs over the jungle, with treetops rolling down the hillside and the orange blossoms of the tabachincillo glowing in the sun.</p>
+          <p class="lang en">Woodpeckers tap, chachalacas call, and the white floor takes on a soft green light. Inside are a king bed, a desk and plenty of room to unpack. At night, lamps woven from palm scatter lacy patterns across the walls while the jungle comes alive with its own soundtrack just beyond the screens.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="suite">
+      <div class="suite-h">
+        <h3><span class="lang es">El baño de la Casa de la Selva</span><span class="lang en">The Jungle House bath</span></h3>
+      </div>
+      <div class="duo duo-wide" style="margin-top:26px">
+        <div class="duo-img"><img class="z" src="images/alegria-18.jpg" alt="The shared bathroom of the Jungle House, with a round window looking through to the jungle" loading="lazy"></div>
+        <div>
+          <p class="lang es">Ceiba y Magia comparten un baño amplio con vestidor abierto, lavabo doble, mucha repisa y una banca acojinada bajo una ventana redonda que mira a través de la casa hacia la selva, un lugar precioso para quedarse un rato. La regadera de lluvia y el inodoro van detrás de una puerta con seguro, así que compartir es fácil. Ideal para familias o amigos cercanos que viajan juntos.</p>
+          <p class="lang en">Ceiba and Magia share a spacious bathroom with an open dressing area, a double vanity, plenty of shelf space, and a sumptuous, cushioned bench beneath a round window that looks through the house to the jungle beyond, a lovely spot to linger. The rain shower and the toilet sit behind a lockable door, so sharing is easy. It's ideal for families or close friends travelling together.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+""")
+
+SERVICIOS = ("""
+<section>
+  <div class="wrap-n" style="text-align:center">
+    <div class="eyebrow"><span class="lang es">El equipo</span><span class="lang en">Your staff</span></div>
+    <h2><span class="lang es">Una casa atendida</span><span class="lang en">A house looked after</span></h2>
+    <p class="lead lang es">Desde que llegas, un equipo cuida la casa y a todos los que están en ella, para que lo único que tengas que hacer sea disfrutar.</p>
+    <p class="lead lang en">From the moment you arrive, a team looks after the house and everyone in it, so all you have to do is enjoy.</p>
+  </div>
+  <div class="wrap-n" style="margin-top:28px">
+    <p class="lang es">Eric, el mayordomo, pone la mesa bajo la palapa, sirve cada comida y prepara tus bebidas favoritas. Chalyn, la cocinera, mantiene a todos bien comidos de la mañana a la noche. El ama de llaves arregla las suites todos los días, con sábanas de lino limpias y toallas frescas, y se encarga de tu lavandería. Para todo lo demás, de paseos en lancha a picnics en la playa y reservaciones en Playa Rosa, nuestro equipo de concierge hace los arreglos.</p>
+    <p class="lang es">Cálidos, discretos y orgullosos de la casa, son los que hacen que Casa Alegría se sienta como un hogar.</p>
+    <p class="lang en">Eric, the butler, sets the table under the palapa, serves every meal and mixes your favourite drinks. Chalyn, the cook, keeps everyone well fed from morning to night. The housekeeper makes up the suites each day, with crisp linen sheets and fresh towels, and takes care of your laundry. For everything else, from boat trips to picnics on the beach and reservations at Playa Rosa, our concierge team handles the arrangements.</p>
+    <p class="lang en">Warm, discreet and proud of the house, they make Casa Alegría feel like home.</p>
+  </div>
+</section>
+
+<div class="wrap"><figure class="g-big"><img class="z" src="images/alegria-05.jpg" alt="The dining table under the palapa at Casa Alegría, set with a view of the pool" loading="lazy"></figure></div>
+
+<section class="band">
+  <div class="wrap-n">
+    <div style="text-align:center">
+      <div class="eyebrow"><span class="lang es">La mesa</span><span class="lang en">At the table</span></div>
+      <h2><span class="lang es">Cocina de costa</span><span class="lang en">Coastal cooking</span></h2>
+    </div>
+    <div class="lang es">
+      <p>Cada comida en Casa Alegría la prepara Chalyn, que se formó con el chef tapatío Chema Romo. Juntos armaron el menú de la casa: cocina de costa fresca y sana, construida sobre la pesca del día, la fruta y la verdura de la región y las hierbas del jardín, con raíz mexicana y un toque mediterráneo ligero.</p>
+      <p>Las mañanas arrancan con fruta fresca, jugo y café, y después un omelet de queso y hierbas, shakshuka verde o una torre de hotcakes. Chalyn hace casi todo desde cero, del yogur que sirve con fruta de temporada y granola de la casa hasta el pudín de chía.</p>
+      <p>La comida es larga y sin prisa bajo la palapa: ceviche de la pesca del día, ensalada de pulpo, burrata con jitomate maduro o gazpacho frío de sandía en los días más calientes. En la cena la mesa se alumbra con velas para un robalo con limón y alcaparras, pollo rostizado a las hierbas o chuletas de cordero a la parrilla. Si se lo pides, Chalyn hornea bagels o prepara un pastel para un cumpleaños o una celebración.</p>
+      <p>El pescado se compra fresco todos los días, y el pollo y el cordero son orgánicos. Antes de que llegues, el equipo te va a preguntar por tus comidas favoritas y por cualquier restricción, y Chalyn planea el menú alrededor de eso. El vino y los destilados se compran a tu gusto, de los mejores vinos de Baja California a los clásicos franceses e italianos. Y como esto es Jalisco, la casa del tequila, nunca anda lejos una buena botella.</p>
+    </div>
+    <div class="lang en">
+      <p>Every meal at Casa Alegría is prepared by Chalyn, who trained under Guadalajara chef Chema Romo. Together they created the house menu: fresh, healthy coastal cooking built on the catch of the day, local fruit and vegetables and herbs from the garden, with Mexican roots and a light Mediterranean touch.</p>
+      <p>Mornings start with fresh fruit, juice and coffee, then a cheese and herb omelet, green shakshuka or a stack of pancakes. Chalyn makes almost everything from scratch, from the yogurt served with seasonal fruit and homemade granola to chia pudding.</p>
+      <p>Lunch is long and unhurried under the palapa: ceviche of the day's catch, octopus salad, burrata with ripe tomatoes, or chilled watermelon gazpacho on the hottest days. At dinner, the table is lit by candles for branzino with lemon and capers, herb-roasted chicken or grilled lamb chops. Ask, and Chalyn will bake bagels or make a cake for a birthday or special celebration.</p>
+      <p>Fish is bought fresh each day, and chicken and lamb are organic. Before you arrive, the team will ask about your favourite foods and any dietary needs, and Chalyn will plan the menu around them. Wine and spirits are bought to your taste, from Baja California's best wines to French and Italian classics. And since this is Jalisco, the home of tequila, a good bottle is never far away.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap-n">
+    <div style="text-align:center">
+      <div class="eyebrow"><span class="lang es">Incluido</span><span class="lang en">What's included</span></div>
+      <h2><span class="lang es">Qué incluye tu estancia</span><span class="lang en">What your stay includes</span></h2>
+    </div>
+    <p class="lang es">Tu estancia incluye la propiedad completa y su equipo: Eric, Chalyn y un ama de llaves cuidan la casa, las comidas, las suites y tu lavandería cada día, y nuestro equipo de concierge te ayuda a planear la estancia antes de llegar y durante el viaje. El súper, el vino y los destilados se cobran a precio de costo, y una cuota de servicio del 5% sobre la tarifa por noche va directa al equipo. Las actividades, los traslados al aeropuerto y las propinas son aparte.</p>
+    <p class="lang en">Your stay includes the whole property and its staff: Eric, Chalyn and a housekeeper look after the house, the meals, the suites and your laundry each day, and our concierge team helps plan your stay before you arrive and while you're here. Groceries, wine and spirits are billed at cost, and a 5% service charge on the nightly rate goes directly to the staff. Activities, airport transfers and gratuities are extra.</p>
+  </div>
+</section>
+""")
+
+CAREYES = ("""
+<section>
+  <div class="wrap-n" style="text-align:center">
+    <div class="eyebrow"><span class="lang es">El lugar</span><span class="lang en">The place</span></div>
+    <h2>Careyes</h2>
+    <p class="lead lang es">Careyes está en el tramo de costa del Pacífico que se conoce como Costalegre. El financiero italiano Gianfranco Brignone lo fundó a finales de los sesenta como un enclave privado, invitando a su familia, a sus amigos y a exploradores afines a construir juntos una comunidad.</p>
+    <p class="lead lang en">Careyes is on the stretch of Pacific coast known as the Costalegre. Italian financier Gianfranco Brignone founded it in the late 1960s as a private enclave, encouraging family, friends and like-minded explorers to come build a community together.</p>
+  </div>
+  <div class="wrap-n" style="margin-top:24px">
+    <p class="lang es">Se le conoce por su arquitectura de colores encendidos, sus caletas protegidas y una cultura fuerte de arte y de polo. En temporada, las ballenas jorobadas pasan frente a la costa y las tortugas marinas anidan en las playas.</p>
+    <p class="lang es">Careyes se ha mantenido chico, tranquilo y aparte, algo raro de encontrar en México.</p>
+    <p class="lang en">It's known for brightly colored architecture, protected coves, and a strong arts and polo culture. In season, humpback whales pass offshore and sea turtles nest on the beaches.</p>
+    <p class="lang en">Careyes has stayed small, quiet and set apart, a rare find in Mexico.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="duo duo-wide">
+      <div class="duo-img"><img class="z" src="images/alegria-03.jpg" alt="The view from Casa Alegría down the canyon to the Pacific" loading="lazy"></div>
+      <div>
+        <div class="eyebrow"><span class="lang es">La playa</span><span class="lang en">The beach</span></div>
+        <h2><span class="lang es">Playa Rosa</span><span class="lang en">Playa Rosa</span></h2>
+        <p class="lang es">La playa de Playa Rosa queda a cinco minutos caminando o dos en coche. Está en una bahía tranquila y resguardada que usan sobre todo los residentes y huéspedes de Careyes, con agua calmada y tibia para nadar.</p>
+        <p class="lang es">Se pueden rentar camastros, lanchas y tablas de remo, y hay un restaurante y un bar en la arena. También podemos montar eventos privados y picnics junto al agua.</p>
+        <p class="lang en">Playa Rosa beach is a five-minute walk or two-minute drive away. It sits in a quiet, sheltered bay used mostly by Careyes residents and guests, where the water is calm and warm for swimming.</p>
+        <p class="lang en">You can rent lounge chairs, boats and paddleboards, and there's a restaurant and bar on the sand. We can also set up private events and picnics by the water.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:40px">
+      <div class="eyebrow"><span class="lang es">Qué hacer</span><span class="lang en">Experiences</span></div>
+      <h2><span class="lang es">Careyes es chico, pero hay mucho que hacer</span><span class="lang en">Careyes is small, but there's plenty to do</span></h2>
+      <p class="lead lang es">Nuestro equipo de concierge puede organizar una gran variedad de experiencias.</p>
+      <p class="lead lang en">Our concierge team can arrange a wide variety of experiences.</p>
+    </div>
+    <ul class="feats">
+      <li class="lang es"><strong>En el agua.</strong> Paseos en lancha por la costa a las cuevas marinas y la Copa del Sol, avistamiento de ballenas de diciembre a marzo, esnórquel, remo, pesca deportiva y buceo.</li>
+      <li class="lang en"><strong>On the water.</strong> Boat trips along the coast to the sea caves and the Copa del Sol, whale watching from December to March, snorkelling, paddleboarding, sport fishing and scuba diving are all within reach.</li>
+      <li class="lang es"><strong>Tortugas marinas.</strong> Liberación de crías al atardecer con la Fundación Careyes en el santuario de Playa Teopa, de octubre a marzo.</li>
+      <li class="lang en"><strong>Sea turtles.</strong> Sunset hatchling releases with the Careyes Foundation at Playa Teopa's turtle sanctuary, from October to March.</li>
+      <li class="lang es"><strong>En tierra.</strong> Cabalgatas por la selva y por la playa, caminatas guiadas, ciclismo de montaña y tenis. El golf del Four Seasons Resort Tamarindo queda a 40 minutos.</li>
+      <li class="lang en"><strong>On land.</strong> Horseback rides through the jungle and along the beach, guided hikes, mountain biking and tennis. Golf at the Four Seasons Resort Tamarindo is 40 minutes away.</li>
+      <li class="lang es"><strong>Polo.</strong> Partidos en el Careyes Polo Club de noviembre a abril, incluida la Copa Agua Alta en Semana Santa.</li>
+      <li class="lang en"><strong>Polo.</strong> Matches at the Careyes Polo Club from November to April, including the Copa Agua Alta during Easter week.</li>
+      <li class="lang es"><strong>Bienestar.</strong> Masajes, yoga y pilates, en la casa misma.</li>
+      <li class="lang en"><strong>Wellness.</strong> Massages, yoga and Pilates, right at the house.</li>
+      <li class="lang es"><strong>Salir a comer.</strong> Careyes ofrece opciones variadas: el restaurante de Playa Rosa en la playa, Punto Como en el Pueblo, Lilo Beach Club, Malabar junto al campo de polo, Shio Sushi y La Duna en El Careyes, y Casa de Nada en Teopa. En Playa Rosa te cocinan el pescado que pesques.</li>
+      <li class="lang en"><strong>Dining out.</strong> Careyes offers a wide range of options from Playa Rosa's restaurant on the beach, Punto Como in the Pueblo, Lilo Beach Club, Malabar by the polo field, Shio Sushi and La Duna in El Careyes, and Casa de Nada on Teopa. Playa Rosa will cook the fish you catch.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="duo">
+      <div>
+        <div class="eyebrow"><span class="lang es">Cómo llegar</span><span class="lang en">Getting here</span></div>
+        <h2><span class="lang es">Cómo llegar</span><span class="lang en">Getting here</span></h2>
+        <p class="lang es">Careyes está sobre la carretera 200, entre Manzanillo y Puerto Vallarta.</p>
+        <p class="lang en">Careyes is on Highway 200, between Manzanillo and Puerto Vallarta.</p>
+        <ul class="feats" style="columns:1;margin-top:18px">
+          <li class="lang es"><strong>Manzanillo (ZLO).</strong> Alrededor de hora y media en coche. Es el aeropuerto internacional más cercano.</li>
+          <li class="lang en"><strong>Manzanillo (ZLO).</strong> About 1½ hours by car. It's the closest international airport.</li>
+          <li class="lang es"><strong>Puerto Vallarta (PVR).</strong> De dos y media a tres horas en coche, con la mayor oferta de vuelos desde Estados Unidos y Canadá.</li>
+          <li class="lang en"><strong>Puerto Vallarta (PVR).</strong> About 2½ to 3 hours by car, with the most flights from the US and Canada.</li>
+          <li class="lang es"><strong>Vuelos privados.</strong> La pista de Chamela está a 15 minutos y la de Chalacatepec a unos 40.</li>
+          <li class="lang en"><strong>Private flights.</strong> The Chamela airstrip is 15 minutes away, and Chalacatepec is about 40 minutes away.</li>
+        </ul>
+        <p class="lang es">Con gusto te reservamos un chofer privado desde cualquiera de los dos aeropuertos. En Careyes escasean los taxis, así que muchos huéspedes también rentan coche.</p>
+        <p class="lang en">We're happy to book a private driver from either airport. Taxis are scarce in Careyes, so many guests also rent a car.</p>
+      </div>
+      <div>
+        <div class="eyebrow"><span class="lang es">Bueno saber</span><span class="lang en">Good to know</span></div>
+        <h2><span class="lang es">Antes de venir</span><span class="lang en">Before you come</span></h2>
+        <ul class="feats" style="columns:1">
+          <li class="lang es">Casa Alegría aloja hasta 8 adultos en cuatro suites, cada una con cama king.</li>
+          <li class="lang en">Casa Alegría sleeps up to 8 adult guests in four suites, each with a king bed.</li>
+          <li class="lang es"><strong>Escaleras.</strong> A la suite Maya se sube por 16 escalones y a la Casa de la Selva se baja por 17. La suite Serena, la cocina y la sala principales, la alberca y la palapa están todas a nivel de piso, con unos pocos escalones entre ellas.</li>
+          <li class="lang en"><strong>Stairs.</strong> The Maya Suite is up 16 steps and the Jungle House is down 17. The Serena Suite, the main kitchen and living room, the pool and the palapa are all on the ground level, with only a few steps between them.</li>
+          <li class="lang es">Los sillones de las suites Maya y Serena tienen el ancho de una cama king y pueden dormir a un niño o a un adulto de complexión menor.</li>
+          <li class="lang en">The couches in the Maya and Serena suites are the width of a king bed and can sleep a child or a smaller adult.</li>
+          <li class="lang es">Las camas están empotradas y no se pueden separar en individuales.</li>
+          <li class="lang en">The beds are built in and can't be split into twins.</li>
+          <li class="lang es">La alberca tiene alrededor de 1.5 metros de profundidad en todo su largo, sin parte baja.</li>
+          <li class="lang en">The pool is about 1.5 metres (5 feet) deep throughout, with no shallow end.</li>
+          <li class="lang es">El personal de la casa habla español; nuestro equipo de concierge habla inglés y está siempre a un mensaje de distancia.</li>
+          <li class="lang en">The house staff speak Spanish; our concierge team speaks English and is always a message away and ready to help.</li>
+          <li class="lang es">Hay cunas disponibles a solicitud.</li>
+          <li class="lang en">Cribs are available on request.</li>
+          <li class="lang es">No se fuma en interiores.</li>
+          <li class="lang en">No smoking indoors.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+""")
+
+PAGINAS = {
+    "la-casa.html": ({
+        "titulo": "The House · Casa Alegría, Playa Rosa, Careyes",
+        "desc": "Two houses on two private acres in Careyes: the Ocean House and the Jungle House, a 40-metre saltwater pool and an open-air palapa.",
+        "og": "alegria-04.jpg", "heroimg": "alegria-04.jpg",
+        "heroalt": "The open-air palapa at Casa Alegría, its thatched roof held up by whole tree trunks",
+        "h1es": "La casa", "h1en": "The House",
+    }, LA_CASA),
+    "las-suites.html": ({
+        "titulo": "The Suites · Casa Alegría, Playa Rosa, Careyes",
+        "desc": "Maya, Serena, Ceiba and Magia: four suites with king beds and linen sheets, each opening onto its own terrace between the jungle and the sea.",
+        "og": "alegria-13.jpg", "heroimg": "alegria-13.jpg",
+        "heroalt": "The Maya Suite at Casa Alegría, on the top floor of the Ocean House",
+        "h1es": "Las suites", "h1en": "The Suites",
+    }, LAS_SUITES),
+    "servicios.html": ({
+        "titulo": "Dining &amp; Services · Casa Alegría, Playa Rosa, Careyes",
+        "desc": "A butler, a housekeeper and a cook trained under Guadalajara chef Chema Romo. Fresh coastal cooking from the catch of the day and herbs from the garden.",
+        "og": "alegria-05.jpg", "heroimg": "alegria-05.jpg",
+        "heroalt": "The dining table under the palapa at Casa Alegría",
+        "h1es": "Mesa y servicio", "h1en": "Dining &amp; Services",
+    }, SERVICIOS),
+    "careyes.html": ({
+        "titulo": "Beyond the House · Casa Alegría, Playa Rosa, Careyes",
+        "desc": "Careyes, Playa Rosa beach, boat trips and turtle releases, polo and how to get here from Manzanillo or Puerto Vallarta.",
+        "og": "alegria-22.jpg", "heroimg": "alegria-22.jpg",
+        "heroalt": "Casa Alegría at sunset, the palapa and pool against an orange sky",
+        "h1es": "Careyes", "h1en": "Beyond the House",
+    }, CAREYES),
+}
