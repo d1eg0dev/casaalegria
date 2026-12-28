@@ -78,7 +78,7 @@ def arma(arch, m, cuerpo):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FUENTES}" rel="stylesheet">
-<link rel="stylesheet" href="sitio.css?v=5">
+<link rel="stylesheet" href="sitio.css?v=6">
 {f'<script type="application/ld+json">{datos()}</script>' if ini else ""}
 </head>
 <body>
@@ -116,7 +116,8 @@ def arma(arch, m, cuerpo):
   <div class="fw">Casa Alegría</div>
   <nav>{"".join(f'<a href="{a}">{t(es, en)}</a>' for a, es, en in PAGS)}<a href="{res}">{t("Reservar", "Inquire")}</a>{r}</nav>
   <div class="fbot"><span>© <span id="yr">2026</span> Casa Alegría. Careyes, Jalisco, México</span>
-  <span>{t("Fotografía de", "Photography by")} <a href="https://diananavas.com">Diana Navas</a></span></div>
+  <span>{t("Fotografía de", "Photography by")} <a href="https://diananavas.com">Diana Navas</a></span>
+  <span>{t("Sitio por", "Site by")} <a href="https://wdstudio.agency">WD Studio Agency</a></span></div>
 </footer>
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="Photo">
@@ -127,7 +128,7 @@ def arma(arch, m, cuerpo):
   <button class="lb-nav lb-next" type="button" aria-label="Next">›</button>
 </div>
 
-<script src="sitio.js?v=5"></script>
+<script src="sitio.js?v=6"></script>
 </body>
 </html>
 '''
