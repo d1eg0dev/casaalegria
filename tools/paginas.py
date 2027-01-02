@@ -7,7 +7,7 @@ está reescrito para que suene natural en México.
 """
 from ajustes import FORM_COPIA, FORM_CORREO
 from iconos import icono
-from piezas import COL, CUARTO, MEDIA, cab, carrusel, duo, foto, img, p, par, rejilla, t
+from piezas import ANCHA, COL, CUARTO, MEDIA, cab, carrusel, duo, foto, img, p, par, rejilla, t
 
 MAPA = """<figure class="mapa">
   <svg viewBox="20 0 800 520" role="img" aria-label="Map of Mexico: Careyes on the Pacific coast, between Puerto Vallarta and Manzanillo">
@@ -370,6 +370,50 @@ CAREYES = "\n\n".join([
 
 # ═════════════════════════ PÁGINAS ═════════════════════════
 
+# ═════════════════════════ GALERÍA ═════════════════════════
+
+TERCIO = "(max-width:640px) 46vw, 420px"
+
+
+def _galeria(es, en, fotos):
+    return "<section>" + cab(es, en) + '<div class="gal">' + "\n".join(foto(n, a, ANCHA if i == 0 else TERCIO) for i, (n, a) in enumerate(fotos)) + "</div></section>"
+
+
+GALERIA = "\n\n".join([
+    _galeria("La alberca y la palapa", "The pool and the palapa", [
+        (1, "The pool curving past loungers toward the palapa and the house"),
+        (2, "Loungers beside the pool, below the palapa steps"),
+        (3, "The view from the palapa over the pool to the Pacific"),
+        (4, "The palapa living room, its thatched roof held up by whole tree trunks"),
+        (5, "The dining table under the palapa, with the pool beyond"),
+        (9, "The garden, the pool and the palapa seen from a shaded terrace"),
+    ]),
+    _galeria("La Casa del Mar", "The Ocean House", [
+        (7, "The Ocean House living room, with tall windows opening to the jungle"),
+        (6, "The deep white sofa, with the main kitchen a few steps up"),
+        (8, "The sunken fire pit lounge under a pergola"),
+        (13, "The Maya Suite, with a window onto its terrace"),
+        (12, "The Maya terrace under its pergola, with the Pacific beyond"),
+        (11, "The Serena Suite, with embroidered pillows and woven palm lamps"),
+        (10, "The Serena terrace, with the doors open to the suite"),
+    ]),
+    _galeria("La Casa de la Selva", "The Jungle House", [
+        (16, "The Jungle House living room, with hand-painted stripes and woven chairs"),
+        (15, "The Jungle House kitchen, with a stone island and brightly colored stools"),
+        (17, "The living room and kitchen of the Jungle House, open to the terrace"),
+        (14, "A round table and four chairs under a pergola, at the edge of the jungle"),
+        (19, "The Ceiba Suite, with a shutter door open to the trees"),
+        (20, "The Magia Suite, opening onto a terrace among the treetops"),
+        (21, "The Magia terrace, over the jungle canopy"),
+        (18, "The Jungle House bath, with a double vanity and a round window"),
+    ]),
+    _galeria("Al atardecer", "At sunset", [
+        (22, "The pool and the palapa against an orange sky at sunset"),
+        (23, "The pool glowing turquoise at dusk, winding past the palapa"),
+        (24, "Sunset over the lit infinity pool, seen from the palapa"),
+    ]),
+])
+
 PAGINAS = {
     "index.html": ({
         "titulo": "Casa Alegría · Private villa in Careyes, Mexico",
@@ -401,4 +445,10 @@ PAGINAS = {
         "foto": 22, "alt": "Casa Alegría at sunset, the palapa and pool against an orange sky",
         "h1": ("Más allá de la casa", "Beyond the House"),
     }, CAREYES),
+    "galeria.html": ({
+        "titulo": "Gallery · Casa Alegría, Careyes",
+        "desc": "Photographs of Casa Alegría in Careyes: the infinity pool, the palapa, the four suites and the sunset over the Pacific.",
+        "foto": 23, "alt": "The pool at Casa Alegría glowing turquoise at dusk",
+        "h1": ("Galería", "Gallery"),
+    }, GALERIA),
 }

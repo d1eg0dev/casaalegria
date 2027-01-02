@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Arma las cinco páginas de Casa Alegría, el sitemap y el robots.
+"""Arma las seis páginas de Casa Alegría, el sitemap y el robots.
 
     python3 tools/construye.py
 
@@ -21,6 +21,7 @@ PAGS = [
     ("las-suites.html", "Las suites", "The Suites"),
     ("servicios.html", "Mesa y servicio", "Dining"),
     ("careyes.html", "Careyes", "Careyes"),
+    ("galeria.html", "Galería", "Gallery"),
 ]
 FUENTES = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Montserrat:wght@400;500;600&display=swap"
 
@@ -78,7 +79,7 @@ def arma(arch, m, cuerpo):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FUENTES}" rel="stylesheet">
-<link rel="stylesheet" href="sitio.css?v=6">
+<link rel="stylesheet" href="sitio.css?v=7">
 {f'<script type="application/ld+json">{datos()}</script>' if ini else ""}
 </head>
 <body>
