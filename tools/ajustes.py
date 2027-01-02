@@ -5,8 +5,8 @@ Mientras un dato esté vacío, el sitio NO muestra ese enlace: es mejor que
 no aparezca WhatsApp a que lleve al número de otra casa. Al llenarlo y
 correr `python3 tools/construye.py`, aparece en todas las páginas.
 """
-# Dirección donde vive el sitio hoy. Cambiar al dominio propio al publicarlo.
-SITIO = "https://d1eg0dev.github.io/casaalegria"
+# Dominio propio, registrado en name.com. El archivo CNAME debe decir lo mismo.
+SITIO = "https://casaalegriacareyes.com"
 # True mientras lo revisa el cliente: pide a los buscadores no indexarlo.
 EN_REVISION = True
 
